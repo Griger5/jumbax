@@ -1,4 +1,9 @@
-c     based on https://github.com/igfuw/bE_SDs/blob/master/babyEULAG.SDs.for
+c     Based on https://zenodo.org/records/1050260
+c     License "Other (Open)", implying public domain
+c     Code used for 2D moist thermal simulations with 
+c     super-droplet microphysics and Twomey activation 
+c     that are described in the paper: Grabowski, 
+c     Dziekan and Pawlowska, GMD 2017
       subroutine mpdat_2d(u1,u2,x,h,nx,nz,iflg,liner,v1,v2,f1,f2,cp,cn
      1,mx,mn,n_iters)
       integer nx, nz
