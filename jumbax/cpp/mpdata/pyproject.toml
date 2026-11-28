@@ -5,6 +5,7 @@ build-backend = "scikit_build_core.build"
 [project]
 name = "jumbax-mpdata-cpp"
 version = "0.0.1"
+license = "GPL-3.0-only"
 description = "C++ MPDATA backend, using libmpdata++"
 requires-python = ">=3.11"
 dependencies = [
