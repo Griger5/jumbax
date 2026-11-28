@@ -1,9 +1,9 @@
 import numpy as np
 from array_api.latest import Array
 
-from jumbax_core.common import Dtype
-from jumbax_core.mpdata import MPDATABackend, MPDATAConfig, BoundaryCondition
-from jumbax_core.mpdata.available_backends import add_mpdata_backend
+from jumbax.core.common import Dtype
+from jumbax.core.mpdata import MPDATABackend, MPDATAConfig, BoundaryCondition
+from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
 from PyMPDATA import Options, ScalarField, VectorField, Stepper, Solver
 from PyMPDATA.boundary_conditions import Periodic

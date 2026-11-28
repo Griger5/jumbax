@@ -4,29 +4,28 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax"
-version = "0.0.1"
+version = "0.0.2"
 license = "MIT"
 description = "J* Unified Multi-Backend Algorithms Experiment: A multi-algorithm, multi-backend scientific computing library"
 requires-python = ">=3.11"
 dependencies = [
-    "jumbax-core>=0.0.1",
-    "jumbax-api>=0.0.1"
+    "jumbax-core>=0.0.2",
+    "jumbax-api>=0.0.2"
 ]
 
 [project.optional-dependencies]
-mpdata-jax = ["jumbax-mpdata-jax>=0.0.1"]
-mpdata-jax-cuda = ["jumbax-mpdata-jax[cuda]>=0.0.1"]
-mpdata-jax-mpi = ["jumbax-mpdata-jax[mpi]>=0.0.1"]
-mpdata-numba = ["jumbax-mpdata-numba>=0.0.1"]
-mpdata-fortran = ["jumbax-mpdata-fortran>=0.0.1"]
-mpdata-cpp = ["jumbax-mpdata-cpp>=0.0.1"]
+mpdata-jax = ["jumbax-mpdata-jax>=0.0.2"]
+mpdata-jax-cuda12 = ["jumbax-mpdata-jax[cuda12]>=0.0.2"]
+mpdata-jax-cuda13 = ["jumbax-mpdata-jax[cuda13]>=0.0.2"]
+mpdata-jax-mpi = ["jumbax-mpdata-jax[mpi]>=0.0.2"]
+mpdata-numba = ["jumbax-mpdata-numba>=0.0.2"]
+mpdata-fortran = ["jumbax-mpdata-fortran>=0.0.2"]
+mpdata-cpp = ["jumbax-mpdata-cpp>=0.0.2"]
 
 mpdata = ["jumbax[mpdata-jax,mpdata-numba,mpdata-fortran,mpdata-cpp]"]
 all = [
     "jumbax[mpdata]"
 ]
 
-[tool.setuptools.packages.find]
-where = ["."]
-include = ["jumbax", "jumbax.api", "jumbax.api.*"]
-namespaces = false
+[tool.setuptools]
+packages = []

@@ -4,11 +4,11 @@ build-backend = "scikit_build_core.build"
 
 [project]
 name = "jumbax-mpdata-fortran"
-version = "0.0.1"
+version = "0.0.2"
 description = "Fortran NCAR MPDATA solver with nanobind bindings"
 requires-python = ">=3.11"
 dependencies = [
-    "jumbax-core>=0.0.1",
+    "jumbax-core>=0.0.2",
     "numpy"
 ]
 

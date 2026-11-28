@@ -3,9 +3,9 @@ from collections.abc import Sequence
 import jax
 from array_api.latest import Array
 
-from jumbax_core.common.dtypes import Dtype
-from jumbax_core.mpdata import MPDATABackend, MPDATAConfig
-from jumbax_core.mpdata.available_backends import add_mpdata_backend
+from jumbax.core.common.dtypes import Dtype
+from jumbax.core.mpdata import MPDATABackend, MPDATAConfig
+from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
 from .implementation import solve
 

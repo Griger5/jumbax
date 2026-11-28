@@ -1,7 +1,7 @@
 from contextvars import ContextVar
 
-from jumbax_core.common import BackendRegistry
-from jumbax_core.mpdata.backend import MPDATABackend
+from jumbax.core.common import BackendRegistry
+from jumbax.core.mpdata.backend import MPDATABackend
 
 MPDATA_BACKENDS = BackendRegistry("mpdata", MPDATABackend)
 add_mpdata_backend = MPDATA_BACKENDS.register

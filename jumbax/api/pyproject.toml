@@ -4,12 +4,12 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax-api"
-version = "0.0.1"
+version = "0.0.2"
 license = "MIT"
 dependencies = [
     "types-array-api"
 ]
 
 [tool.setuptools]
-packages = ["jumbax_api", "jumbax_api.mpdata"]
-package-dir = { jumbax_api = "." }
+packages = ["jumbax.api", "jumbax.api.mpdata"]
+package-dir = { "jumbax.api" = "." }

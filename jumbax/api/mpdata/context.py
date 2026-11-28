@@ -1,7 +1,7 @@
 from contextlib import contextmanager
 
-from jumbax_core.mpdata.available_backends import MPDATA_BACKENDS, _MPDATA_CURRENT_BACKEND
-from jumbax_core.mpdata import MPDATAConfig
+from jumbax.core.mpdata.available_backends import MPDATA_BACKENDS, _MPDATA_CURRENT_BACKEND
+from jumbax.core.mpdata import MPDATAConfig
 
 @contextmanager
 def MPDATAContext(backend: str, *, config: MPDATAConfig):

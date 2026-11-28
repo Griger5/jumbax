@@ -1,9 +1,9 @@
 from array_api.latest import Array
 import numpy as np
 
-from jumbax_core.common import EnvContextManager
-from jumbax_core.mpdata import MPDATABackend, MPDATAConfig
-from jumbax_core.mpdata.available_backends import add_mpdata_backend
+from jumbax.core.common import EnvContextManager
+from jumbax.core.mpdata import MPDATABackend, MPDATAConfig
+from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
 from libmpdataxx import mpdata_2d
 
