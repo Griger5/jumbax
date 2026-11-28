@@ -5,7 +5,8 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "jumbax"
 version = "0.0.1"
-description = "J* Unified Multi-Backend Algorithms Excellence: A multi-algorithm, multi-backend scientific computing library"
+license = "MIT"
+description = "J* Unified Multi-Backend Algorithms Experiment: A multi-algorithm, multi-backend scientific computing library"
 requires-python = ">=3.11"
 dependencies = [
     "jumbax-core>=0.0.1",
