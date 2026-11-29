@@ -75,24 +75,6 @@ jobs:
 
       - name: Install benchmark dependencies
         run: python -m pip install -r benchmarks/requirements.txt
-
-      - name: Create NCAR bindings
-        run: pip install -e benchmarks/implementations_comparison/models/NCAR/
-
-      - name: Create libmpdata++ bindings (Ubuntu)
-        if: startsWith(matrix.os, 'ubuntu-')
-        run: |
-          export CMAKE_ARGS="-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_DEFAULT_CMP0074=NEW -DCMAKE_POLICY_DEFAULT_CMP0167=NEW"
-          pip install -e benchmarks/implementations_comparison/models/libmpdataxx_serial/
-      
-      - name: Create libmpdata++ bindings (macOS)
-        if: startsWith(matrix.os, 'macos-')
-        run: |
-          export CMAKE_ARGS="-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_DEFAULT_CMP0074=NEW -DCMAKE_POLICY_DEFAULT_CMP0167=NEW -DCMAKE_CXX_FLAGS='-Wno-error=narrowing'"
-          export CMAKE_PREFIX_PATH="/opt/homebrew"
-          export LDFLAGS="-L/opt/homebrew/lib"
-          export CPPFLAGS="-I/opt/homebrew/include"
-          pip install -e benchmarks/implementations_comparison/models/libmpdataxx_serial/
       
       - run: python -m benchmarks.implementations_comparison.main --config 
 
