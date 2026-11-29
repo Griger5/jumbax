@@ -57,11 +57,7 @@ def load_case(config: dict, field_size: int, case_id: int) -> dict:
         "metadata": metadata,
     }
 
-def make_batch(
-    psi: np.ndarray,
-    batch_size: int,
-    different_fields: bool,
-) -> np.ndarray:
+def make_batch(psi: np.ndarray, batch_size: int, different_fields: bool) -> np.ndarray:
     psi = np.asarray(psi, dtype=np.float32)
 
     if batch_size == 1 or not different_fields:
@@ -126,12 +122,7 @@ def main():
     last_case_key = None
     base_case = None
 
-    for field_size, case_id, batch_size in tqdm(
-        case_configs,
-        desc="configurations",
-        position=0,
-        unit="cfg",
-    ):
+    for field_size, case_id, batch_size in tqdm(case_configs, desc="configurations", position=0, unit="cfg"):
         case_key = (field_size, case_id)
 
         if case_key != last_case_key:
@@ -142,11 +133,7 @@ def main():
         case["field_size"] = field_size
         case["case_id"] = case_id
         case["batch_size"] = batch_size
-        case["psi_batch"] = make_batch(
-            base_case["psi"],
-            batch_size,
-            config["different_fields"],
-        )
+        case["psi_batch"] = make_batch(base_case["psi"], batch_size, config["different_fields"])
 
         case_entry = {
             "field_size": field_size,
@@ -156,13 +143,7 @@ def main():
             "results": {},
         }
 
-        for benchmark in tqdm(
-            benchmarks,
-            desc=f"f={field_size}, c={case_id}, b={batch_size}",
-            position=1,
-            leave=False,
-            unit="impl",
-        ):
+        for benchmark in tqdm(benchmarks, desc=f"f={field_size}, c={case_id}, b={batch_size}", position=1, leave=False, unit="impl"):
             name = benchmark["name"]
             run = benchmark["run"]
 
@@ -190,7 +171,6 @@ def main():
     tqdm.write("==================================================")
     tqdm.write(f"Saved results to: {output_path}")
     tqdm.write("==================================================")
-
 
 if __name__ == "__main__":
     main()
