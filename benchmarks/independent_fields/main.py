@@ -98,7 +98,7 @@ def main():
     parser.add_argument("--config", type=str, default=None, help="Path to config JSON file")
     args = parser.parse_args()
 
-    config_path = BASE_DIR / "config.json" if args.config is None else resolve_path(args.config)
+    config_path = Path(args.config) if args.config else BASE_DIR / "config.json"
 
     with open(config_path, "r", encoding="utf-8") as f:
         config = json.load(f)
