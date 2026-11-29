@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 from array_api.latest import Array
 import numpy as np
 
@@ -18,7 +20,7 @@ class FortranMPDATABackend(MPDATABackend):
         if self.options.n_dims != 2:
             raise NotImplementedError("Fortran backend currently supports only a 2D MPDATA scheme")
 
-    def solve(self, scalar_field: Array, vector_field: Array, steps: int) -> Array:
+    def solve(self, scalar_field: Array, vector_field: Sequence[Array], steps: int) -> Array:
         xp = scalar_field.__array_namespace__()
 
         nx, nz = scalar_field.shape

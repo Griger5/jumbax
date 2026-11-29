@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 import numpy as np
 from array_api.latest import Array
 
@@ -11,8 +13,8 @@ from PyMPDATA.boundary_conditions import Periodic
 @add_mpdata_backend("numba")
 class NumbaMPDATABackend(MPDATABackend):
     name = "numba_mpdata"
-    supports_mpi = True
-    supports_n_threads = False
+    supports_mpi = False
+    supports_n_threads = True
 
     def __init__(self):
         self.stepper = None
@@ -30,7 +32,7 @@ class NumbaMPDATABackend(MPDATABackend):
 
         self.stepper = Stepper(options=pympdata_options, n_dims=self.options.n_dims, n_threads=self.options.n_threads)
 
-    def solve(self, scalar_field: Array, vector_field: Array, steps: int) -> Array:
+    def solve(self, scalar_field: Array, vector_field: Sequence[Array], steps: int) -> Array:
         if not self.solver:
             self.advectee = ScalarField(data=scalar_field, halo=self.options.halo, boundary_conditions=self.resolve_boundary_conditions())
             self.advector = VectorField(data=vector_field, halo=self.options.halo, boundary_conditions=self.resolve_boundary_conditions())

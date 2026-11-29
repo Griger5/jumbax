@@ -1,0 +1,44 @@
+{
+    "iters": 3,
+    "data": "gaussian2d_32_3.nc",
+    "dtype": "float32",
+    "results_dir": "../results",
+    "reference_backend": "Arabas_et_al_2014",
+    "backends": [
+        {
+            "name": "Arabas_et_al_2014",
+            "backend": "arabas_et_al",
+            "threads": [
+                "max"
+            ]
+        },
+        {
+            "name": "jax_mpdata_cpu",
+            "backend": "jax",
+            "threads": [
+                "max"
+            ]
+        },
+        {
+            "name": "PyMPDATA",
+            "backend": "numba",
+            "threads": [
+                "max"
+            ]
+        },
+        {
+            "name": "libmpdataxx",
+            "backend": "cpp",
+            "threads": [
+                "max"
+            ]
+        },
+        {
+            "name": "NCAR",
+            "backend": "fortran",
+            "threads": [
+                "max"
+            ]
+        }
+    ]
+}

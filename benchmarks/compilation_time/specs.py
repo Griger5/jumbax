@@ -186,14 +186,7 @@ def solver_first_step_specs(config):
     if cat is None or not _enabled(cat):
         return
 
-    impl_rel = config.get("paths", {}).get(
-        "implementations_comparison",
-        "benchmarks/implementations_comparison",
-    )
-
-    impl_dir = (PROJECT_ROOT / impl_rel).resolve()
-    data_dir = impl_dir / "data"
-    models_dir = impl_dir / "models"
+    data_dir = PROJECT_ROOT / "benchmarks" / "common" / "data"
 
     default_data_names = _as_list(cat.get("data_names", []))
     default_steps = cat.get("steps", 1)
@@ -207,10 +200,12 @@ def solver_first_step_specs(config):
         if not model_name:
             continue
 
-        target_model_dir = models_dir / model_name
-
-        if not target_model_dir.exists():
-            print(f"Warning: skipping model, directory not found: {target_model_dir}")
+        if model_name.startswith("jax_mpdata"):
+            backend = "jax"
+        elif model_name.startswith("PyMPDATA"):
+            backend = "numba"
+        else:
+            print(f"Warning: skipping model, no JIT backend: {model_name}")
             continue
 
         platforms = _as_list(model.get("platforms", config.get("global", {}).get("platforms", ["cpu"])))
@@ -227,7 +222,7 @@ def solver_first_step_specs(config):
 
                 spec.update(
                     {
-                        "target_model_dir": str(target_model_dir),
+                        "backend": backend,
                         "data_path": str(data_path),
                         "steps": model.get("steps", default_steps),
                         "warm": model.get("warm", default_warm),
