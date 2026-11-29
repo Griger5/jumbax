@@ -40,8 +40,8 @@ jobs:
         run: |
           git clone https://github.com/igfuw/libmpdataxx.git
           cd libmpdataxx/libmpdata++
-          mkdir build
-          cd build
+          find . -name 'CMakeLists.txt' -exec sed -i -E 's/cmake_minimum_required\(VERSION [0-9.]+\)/cmake_minimum_required(VERSION 3.5)/' {} +
+          mkdir build && cd build
           cmake .. \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_POLICY_DEFAULT_CMP0074=NEW \
@@ -55,8 +55,8 @@ jobs:
         run: |
           git clone https://github.com/igfuw/libmpdataxx.git
           cd libmpdataxx/libmpdata++
-          mkdir build
-          cd build
+          find . -name 'CMakeLists.txt' -exec sed -i -E 's/cmake_minimum_required\(VERSION [0-9.]+\)/cmake_minimum_required(VERSION 3.5)/' {} +
+          mkdir build && cd build
           cmake .. \
             -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
             -DCMAKE_POLICY_DEFAULT_CMP0074=NEW \
@@ -111,7 +111,7 @@ jobs:
           python-version: "3.13"
 
       - name: Install jumbax
-        run: python -m pip install -c benchmarks/constraints.txt -e ./jumbax/core -e ./jumbax/jax/mpdata -e ./jumbax/api -e ./jumbax/cpp/mpdata -e ./jumbax/fortran/mpdata -e ./jumbax/numba/mpdata  -e ".[all]" 
+        run: python -m pip install -c benchmarks/constraints.txt -e ./jumbax/core -e ./jumbax/api -e ./jumbax/jax/mpdata -e ./jumbax/numba/mpdata  -e ".[mpdata-jax,mpdata-numba]" 
 
       - name: Install benchmark dependencies
         run: python -m pip install -r benchmarks/requirements.txt
