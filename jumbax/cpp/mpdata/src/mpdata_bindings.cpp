@@ -1,6 +1,7 @@
 #include <cstring>
 #include <limits>
 #include <stdexcept>
+#include <iostream>
 
 #include <nanobind/nanobind.h>
 #include <nanobind/ndarray.h>
@@ -16,8 +17,22 @@ using Array2D = nb::ndarray<T, nb::ndim<2>, nb::c_contig>;
 
 using namespace libmpdataxx;
 
+namespace {
+
+struct cerr_mute {
+    std::ios_base::iostate state;
+    cerr_mute() : state{std::cerr.rdstate()} {
+        std::cerr.setstate(std::ios_base::failbit);
+    }
+    ~cerr_mute() {
+        std::cerr.clear(state);
+    }
+};
+
+}
+
 Array2D<> mpdata_2d(Array2D<> advectee_np, Array2D<> u_np, Array2D<> v_np, double dt, int nt, int n_iters) {
-    std::cerr.setstate(std::ios_base::failbit);
+    cerr_mute mute{};
     enum {x, y};
 
     struct ct_params_t : ct_params_default_t {
@@ -38,9 +53,9 @@ Array2D<> mpdata_2d(Array2D<> advectee_np, Array2D<> u_np, Array2D<> v_np, doubl
     const int ny = static_cast<int>(advectee_np.shape(1));
 
     p.n_iters = n_iters;
-    p.grid_size = {nx, ny};
-    p.di = nx;
-    p.dj = ny;
+    p.grid_size = {nx + 1, ny + 1};
+    p.di = 1;
+    p.dj = 1;
     p.dt = dt;
 
     concurr::threads<slv_t, bcond::cyclic, bcond::cyclic, bcond::cyclic, bcond::cyclic> slv{p};
@@ -52,21 +67,26 @@ Array2D<> mpdata_2d(Array2D<> advectee_np, Array2D<> u_np, Array2D<> v_np, doubl
 
     blitz::Range i{0, nx - 1};
     blitz::Range j{0, ny - 1};
+    blitz::Range ip{0, nx};
+    blitz::Range jp{0, ny};
 
-    blitz::Array<ct_params_t::real_t, 2> adv(
-        advectee_np.data(), blitz::shape(nx, ny), blitz::neverDeleteData, cStorage);
-    blitz::Array<ct_params_t::real_t, 2> u(
-        u_np.data(), blitz::shape(nx + 1, ny), blitz::neverDeleteData, cStorage);
-    blitz::Array<ct_params_t::real_t, 2> v(
-        v_np.data(), blitz::shape(nx, ny + 1), blitz::neverDeleteData, cStorage);
+    blitz::Array<ct_params_t::real_t, 2> adv{advectee_np.data(), blitz::shape(nx, ny), blitz::neverDeleteData, cStorage};
+    blitz::Array<ct_params_t::real_t, 2> u{u_np.data(), blitz::shape(nx + 1, ny), blitz::neverDeleteData, cStorage};
+    blitz::Array<ct_params_t::real_t, 2> v{v_np.data(), blitz::shape(nx, ny + 1), blitz::neverDeleteData, cStorage};
 
-    slv.advectee()(i,j) = adv;
-    slv.advector(x)(i,j) = u;
-    slv.advector(y)(i,j) = v;
+    slv.advectee()(i, j) = adv;
+    slv.advectee()(nx, j) = slv.advectee()(0, j);
+    slv.advectee()(i, ny) = slv.advectee()(i, 0);
+    slv.advectee()(nx, ny) = slv.advectee()(0, 0);
+
+    slv.advector(x)(ip, j) = u;
+    slv.advector(x)(ip, ny) = slv.advector(x)(ip, 0);
+    slv.advector(y)(i, jp) = v;
+    slv.advector(y)(nx, jp) = slv.advector(y)(0, jp);
 
     slv.advance(nt);
 
-    adv = slv.advectee()(i,j);
+    adv = slv.advectee()(i, j);
 
     return advectee_np;
 }
