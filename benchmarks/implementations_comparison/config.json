@@ -1,0 +1,62 @@
+{
+    "iters": 10,
+    "data": "*.nc",
+    "dtype": "float32",
+    "results_dir": "../results",
+    "reference_backend": "Arabas_et_al_2014",
+    "backends": [
+        {
+            "name": "Arabas_et_al_2014",
+            "backend": "arabas_et_al",
+            "threads": [
+                "max"
+            ]
+        },
+        {
+            "name": "jax_mpdata_cpu",
+            "backend": "jax",
+            "threads": [
+                1,
+                2,
+                3,
+                4,
+                "max"
+            ]
+        },
+        {
+            "name": "jax_mpdata_gpu",
+            "backend": "jax",
+            "threads": [
+                "max"
+            ],
+            "device": "gpu"
+        },
+        {
+            "name": "PyMPDATA",
+            "backend": "numba",
+            "threads": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "name": "libmpdataxx",
+            "backend": "cpp",
+            "threads": [
+                1,
+                2,
+                3,
+                4
+            ]
+        },
+        {
+            "name": "NCAR",
+            "backend": "fortran",
+            "threads": [
+                "max"
+            ]
+        }
+    ]
+}
