@@ -7,6 +7,11 @@ from jumbax.core.common import dtypes
 class BoundaryCondition(Enum):
     PERIODIC = 1
 
+class BatchedFields(Enum):
+    NONE = 1
+    SCALAR_ONLY = 2
+    ALL = 3
+
 @dataclass
 class MPDATAConfig:
     n_dims: int
@@ -18,3 +23,4 @@ class MPDATAConfig:
 
     mpi: bool
     n_threads: Optional[int]
+    batched: BatchedFields

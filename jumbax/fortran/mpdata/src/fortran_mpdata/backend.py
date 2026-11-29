@@ -13,6 +13,7 @@ class FortranMPDATABackend(MPDATABackend):
     name = "fortran_mpdata"
     supports_mpi = False
     supports_n_threads = False
+    supports_batched = False
 
     def setup(self, options: MPDATAConfig):
         super().setup(options)

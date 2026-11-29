@@ -1,7 +1,7 @@
 from contextlib import contextmanager
 
 from jumbax.core.mpdata.available_backends import MPDATA_BACKENDS, _MPDATA_CURRENT_BACKEND
-from jumbax.core.mpdata import MPDATAConfig
+from jumbax.core.mpdata import MPDATAConfig, BatchedFields
 
 @contextmanager
 def MPDATAContext(backend: str, *, config: MPDATAConfig):
@@ -18,6 +18,8 @@ def MPDATAContext(backend: str, *, config: MPDATAConfig):
             instance.require_mpi()
         if config.n_threads is not None:
             instance.require_n_threads()
+        if config.batched != BatchedFields.NONE:
+            instance.require_batched()
 
         instance.setup(config)
         yield instance

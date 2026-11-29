@@ -15,6 +15,7 @@ class NumbaMPDATABackend(MPDATABackend):
     name = "numba_mpdata"
     supports_mpi = False
     supports_n_threads = True
+    supports_batched = False
 
     def __init__(self):
         self.stepper = None

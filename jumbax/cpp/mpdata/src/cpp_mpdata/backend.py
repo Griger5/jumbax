@@ -14,6 +14,7 @@ class CppMPDATABackend(MPDATABackend):
     name = "cpp_mpdata"
     supports_mpi = False
     supports_n_threads = True
+    supports_batched = False
 
     def setup(self, options: MPDATAConfig):
         super().setup(options)
