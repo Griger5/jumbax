@@ -11,9 +11,6 @@
         "taskset": true,
         "repeats": 3
     },
-    "paths": {
-        "implementations_comparison": "benchmarks/implementations_comparison"
-    },
     "categories": {
         "loops": {
             "enabled": true,
