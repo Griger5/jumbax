@@ -1,12 +1,10 @@
 import time
 
 import jax
-import numpy as np
 
 from jumbax.api.mpdata import setup_mpdata, solve_mpdata
 from jumbax.core.common import Dtype
 from jumbax.core.mpdata import BoundaryCondition, BatchedFields
-
 
 def _run_jax(device_name, batched, case, config):
     metadata = case["metadata"]

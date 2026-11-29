@@ -1,3 +1,4 @@
+import argparse
 import importlib
 import json
 from pathlib import Path
@@ -13,12 +14,6 @@ def resolve_path(path_str: str) -> Path:
     if path.is_absolute():
         return path
     return BASE_DIR / path
-
-def load_config() -> dict:
-    config_path = BASE_DIR / "config.json"
-
-    with open(config_path, "r", encoding="utf-8") as f:
-        return json.load(f)
 
 def slice_halos(arr: np.ndarray, halo: int) -> np.ndarray:
     if halo == 0:
@@ -99,7 +94,14 @@ def make_metrics(times: list, case: dict) -> dict:
     }
 
 def main():
-    config = load_config()
+    parser = argparse.ArgumentParser(description="Run independent fields benchmark")
+    parser.add_argument("--config", type=str, default=None, help="Path to config JSON file")
+    args = parser.parse_args()
+
+    config_path = BASE_DIR / "config.json" if args.config is None else resolve_path(args.config)
+
+    with open(config_path, "r", encoding="utf-8") as f:
+        config = json.load(f)
 
     benchmarks = []
 
