@@ -76,7 +76,8 @@ jobs:
       - name: Install benchmark dependencies
         run: python -m pip install -r benchmarks/requirements.txt
       
-      - run: python -m benchmarks.implementations_comparison.main --config .github/configs/implementations_comparison_benchmark_config_ci.json
+      - name: Run benchmark
+        run: python -m benchmarks.implementations_comparison.main --config .github/configs/implementations_comparison_benchmark_config_ci.json
 
   compilation_time:
     name: Run compilation time benchmark on ${{ matrix.os }}
@@ -101,9 +102,25 @@ jobs:
       - name: Run benchmark
         run: python -m benchmarks.compilation_time.main --config .github/configs/compile_time_benchmark_config_ci.json
 
-      - name: Upload results
-        if: always()
-        uses: actions/upload-artifact@v4
+  independent_fields:
+    name: Run independent fields benchmark on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+      
+      - uses: actions/setup-python@v5
         with:
-          name: compilation-time-results-${{ matrix.os }}
-          path: benchmarks/compilation_time/results/compilation_comparison.json
+          python-version: "3.13"
+
+      - name: Install jumbax
+        run: python -m pip install -c benchmarks/constraints.txt -e ./jumbax/core -e ./jumbax/api -e ./jumbax/jax/mpdata -e ".[mpdata-jax]"
+
+      - name: Install benchmark dependencies
+        run: python -m pip install -r benchmarks/requirements.txt
+
+      - name: Run benchmark
+        run: python -m benchmarks.independent_fields.main --config .github/configs/independent_fields_benchmark_config_ci.json

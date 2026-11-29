@@ -1,0 +1,31 @@
+{
+    "data_dir": "../common/data",
+    "field_sizes": [
+        32,
+        64
+    ],
+    "case_ids": [
+        1
+    ],
+    "nt": 50,
+    "n_iters": 3,
+    "batch_sizes": [
+        1,
+        8,
+        16
+    ],
+    "repeats": 1,
+    "warmup": 1,
+    "different_fields": true,
+    "implementation_modules": [
+        "benchmarks.independent_fields.jax_impl"
+    ],
+    "jax_devices": [
+        "cpu"
+    ],
+    "jax_modes": [
+        "sequential",
+        "batched"
+    ],
+    "output": "../results/independent_fields.json"
+}

@@ -1,5 +1,5 @@
 {
-    "data_dir": "../implementations_comparison/data",
+    "data_dir": "../common/data",
     "field_sizes": [
         32,
         64,
@@ -20,11 +20,9 @@
     ],
     "repeats": 3,
     "warmup": 1,
-    "warmup_pympdata": 1,
     "different_fields": true,
     "implementation_modules": [
-        "benchmarks.independent_fields.jax_impl",
-        "benchmarks.independent_fields.pympdata_impl"
+        "benchmarks.independent_fields.jax_impl"
     ],
     "jax_devices": [
         "cpu",
