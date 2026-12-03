@@ -5,9 +5,9 @@ J* Unified Multi-Backend Algorithms eXperiment and **JAX + NUMBA**
 [![PyPI](https://img.shields.io/pypi/v/jumbax)](https://pypi.org/project/jumbax/)
 [![build](https://github.com/Griger5/jumbax/actions/workflows/build-and-publish.yml/badge.svg)](https://github.com/Griger5/jumbax/actions/workflows/build-and-publish.yml)
 [![benchmarks](https://github.com/Griger5/jumbax/actions/workflows/run-benchmarks.yml/badge.svg)](https://github.com/Griger5/jumbax/actions/workflows/run-benchmarks.yml)
-![Linux](https://img.shields.io/badge/Linux-FCC624?logo=linux&logoColor=black)
-![Linux-ARM](https://img.shields.io/badge/Linux--ARM-FCC624?logo=linux&logoColor=black)
-![macOS](https://img.shields.io/badge/macOS-000000?logo=apple&logoColor=white)
+[![Linux OK](https://img.shields.io/static/v1?label=Linux&logo=Linux&color=yellow&message=%E2%9C%93)](https://en.wikipedia.org/wiki/Linux)
+[![Linux-ARM OK](https://img.shields.io/static/v1?label=Linux-ARM&logo=Linux&color=yellow&message=%E2%9C%93)](https://en.wikipedia.org/wiki/ARM_architecture_family)
+[![macOS OK](https://img.shields.io/static/v1?label=macOS&logo=Apple&color=silver&message=%E2%9C%93)](https://en.wikipedia.org/wiki/macOS)
 
 `jumbax` is a multi-backend scientific computing library for Python. The exemplary first algorithm is MPDATA, an advection solver from computational fluid dynamics. Four separate backends for it are provided: `JAX`, `Numba`, `Fortran` and `C++`. All backends are optional. You install only the ones you want to run or compare.
 
