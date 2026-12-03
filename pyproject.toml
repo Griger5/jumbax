@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax"
-version = "0.0.2"
+version = "0.0.2.post1"
 license = "MIT"
 description = "J* Unified Multi-Backend Algorithms Experiment: A multi-algorithm, multi-backend scientific computing library"
 readme = "README.md"
