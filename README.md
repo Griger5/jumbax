@@ -9,7 +9,7 @@ J* Unified Multi-Backend Algorithms eXperiment and **JAX + NUMBA**
 [![Linux-ARM OK](https://img.shields.io/static/v1?label=Linux-ARM&logo=Linux&color=yellow&message=%E2%9C%93)](https://en.wikipedia.org/wiki/ARM_architecture_family)
 [![macOS OK](https://img.shields.io/static/v1?label=macOS&logo=Apple&color=silver&message=%E2%9C%93)](https://en.wikipedia.org/wiki/macOS)
 
-`jumbax` is a multi-backend scientific computing library for Python. The exemplary first algorithm is MPDATA, an advection solver from computational fluid dynamics. Four separate backends for it are provided: `JAX`, `Numba`, `Fortran` and `C++`. All backends are optional. You install only the ones you want to run or compare.
+`jumbax` is a multi-backend scientific computing library for Python. The first algorithm is [MPDATA](https://en.wikipedia.org/wiki/MPDATA), an advection solver from computational fluid dynamics. Four separate backends for it are provided: `JAX`, `Numba`, `Fortran` and `C++`. All backends are optional. You install only the ones you want to run or compare.
 
 The same design supports work on the implementations themselves. You can add a new backend, validate it against the reference code and benchmark all of them with one harness.
 
@@ -50,6 +50,12 @@ Someone who compares C++ against JAX never installs Fortran or Numba and their d
 
 ## Usage
 
+MPDATA integrates the advection equation
+
+$$\partial_t \psi + \nabla \cdot (\mathbf{v}\,\psi) = 0$$
+
+where $\psi$ is the advectee and $\mathbf{v}$ is the advector. The API takes the advector in nondimensional form, as Courant number components $C_i = v_i\,\Delta t / \Delta x_i$, staggered by half a cell along their own dimension.
+
 A context manager selects and configures a backend. Solver calls use one common API:
 
 ```python
@@ -57,7 +63,7 @@ from jumbax.api.mpdata import setup_mpdata, solve_mpdata
 from jumbax.core.common import Dtype
 from jumbax.core.mpdata import BoundaryCondition
 
-# psi: scalar field to advect, Cx and Cy: velocity components, steps: time steps
+# psi: advectee, Cx and Cy: advector components, steps: time steps
 with setup_mpdata("jax", n_dims=2, n_iters=3, epsilon=1e-12, dtype=Dtype.float32, halo=3, boundary_conditions=[BoundaryCondition.PERIODIC, BoundaryCondition.PERIODIC]):
     result = solve_mpdata(psi, (Cx, Cy), steps)
 ```
@@ -100,7 +106,7 @@ my_backend = "my_package.backend"
 
 The `benchmarks/` directory holds the suites, with results stored as JSON in `benchmarks/results/`:
 
-- `implementations_comparison`: all four backends against a NumPy reference implementation from Arabas et al. 2014
+- `implementations_comparison`: all four backends against a NumPy reference implementation from [Arabas et al. 2014](https://doi.org/10.48550/arXiv.1301.1334)
 - `compilation_time`: JAX vs. Numba
 - `independent_fields`: batching many small, independent fields into one solve
 - `floating_point_precision`: performance comparison across different float precisions
@@ -123,5 +129,6 @@ CI runs reduced versions of the suites.
 - `thesis/`: thesis source
 
 ## License
+Copyright (c) 2026 Gracjan Adamus
 
-The metapackage, core, API and JAX backend are MIT. Backends that wrap upstream code keep the upstream license, for example GPLv3 for PyMPDATA and libmpdata++. See the LICENSE file in each package.
+The metapackage, core, API and JAX backend are MIT. See [LICENSE](LICENSE). Backends that wrap upstream code keep the upstream license, for example GPLv3 for PyMPDATA and libmpdata++. See the LICENSE file in each package.
