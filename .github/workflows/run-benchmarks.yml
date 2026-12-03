@@ -29,7 +29,9 @@ jobs:
 
       - name: Install libmpdata++ dependencies (Ubuntu)
         if: startsWith(matrix.os, 'ubuntu-')
-        run: sudo apt-get install libblitz0-dev libboost-thread-dev libboost-date-time-dev libboost-system-dev libboost-iostreams-dev libboost-timer-dev libboost-filesystem-dev
+        run: |
+          sudo apt-get update
+          sudo apt-get install libblitz0-dev libboost-thread-dev libboost-date-time-dev libboost-system-dev libboost-iostreams-dev libboost-timer-dev libboost-filesystem-dev
 
       - name: Install libmpdata++ dependencies (macOS)
         if: startsWith(matrix.os, 'macos-')
