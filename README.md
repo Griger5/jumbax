@@ -52,7 +52,7 @@ Someone who compares C++ against JAX never installs Fortran or Numba and their d
 
 MPDATA integrates the advection equation
 
-$$\partial_t \psi + \nabla \cdot (\mathbf{v}\,\psi) = 0$$
+$$\partial_t \psi + \nabla \cdot (\mathbf{v}\psi) = 0$$
 
 where $\psi$ is the advectee and $\mathbf{v}$ is the advector. The API takes the advector in nondimensional form, as Courant number components $C_i = v_i\,\Delta t / \Delta x_i$, staggered by half a cell along their own dimension.
 
