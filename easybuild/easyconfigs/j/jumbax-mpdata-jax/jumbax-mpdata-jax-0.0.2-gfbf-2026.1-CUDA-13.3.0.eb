@@ -1,0 +1,39 @@
+easyblock = 'PythonBundle'
+
+name = 'jumbax-mpdata-jax'
+version = '0.0.2'
+versionsuffix = '-CUDA-13.3.0'
+
+homepage = 'https://github.com/Griger5/jumbax'
+description = 'Jumbax JAX MPDATA backend for CUDA 13.'
+
+toolchain = {'name': 'gfbf', 'version': '2026.1'}
+
+local_jax_version = '0.10.1'
+dependencies = [
+    ('Python', '3.14.2'),
+    ('jumbax', '0.0.2', '', ('GCCcore', '15.2.0')),
+    ('jax', local_jax_version),
+    ('CUDA', '13.3.0', '', SYSTEM),
+    ('cuDNN', '9.23.0.39', versionsuffix, SYSTEM),
+]
+
+exts_list = [
+    ('jax-cuda13-pjrt', local_jax_version, {
+        'modulename': 'jax_plugins.xla_cuda13',
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/j/jax-cuda13-pjrt/'],
+        'sources': [f'jax_cuda13_pjrt-{local_jax_version}-py3-none-manylinux_2_27_{ARCH}.whl'],
+    }),
+    ('jax-cuda13-plugin', local_jax_version, {
+        'modulename': 'jax_cuda13_plugin',
+        'source_urls': ['https://files.pythonhosted.org/packages/cp314/j/jax-cuda13-plugin/'],
+        'sources': [f'jax_cuda13_plugin-{local_jax_version}-cp314-cp314-manylinux_2_27_{ARCH}.whl'],
+    }),
+    (name, version, {
+        'modulename': 'jax_mpdata',
+        'source_urls': [PYPI_SOURCE],
+        'sources': ['jumbax_mpdata_jax-%(version)s.tar.gz'],
+    }),
+]
+
+moduleclass = 'math'

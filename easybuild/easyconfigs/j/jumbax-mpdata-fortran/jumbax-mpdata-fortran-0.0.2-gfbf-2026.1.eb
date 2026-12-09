@@ -1,0 +1,22 @@
+easyblock = 'PythonPackage'
+
+name = 'jumbax-mpdata-fortran'
+version = '0.0.2'
+
+homepage = 'https://github.com/Griger5/jumbax'
+description = 'Jumbax Fortran MPDATA backend.'
+
+toolchain = {'name': 'gfbf', 'version': '2026.1'}
+
+source_urls = ['https://files.pythonhosted.org/packages/cp314/j/jumbax-mpdata-fortran/']
+sources = [f'jumbax_mpdata_fortran-{version}-cp314-cp314-manylinux_2_27_{ARCH}.manylinux_2_28_{ARCH}.whl']
+
+dependencies = [
+    ('Python', '3.14.2'),
+    ('jumbax', version, '', ('GCCcore', '15.2.0')),
+    ('SciPy-bundle', '2026.05'),
+]
+
+options = {'modulename': 'fortran_mpdata'}
+
+moduleclass = 'math'

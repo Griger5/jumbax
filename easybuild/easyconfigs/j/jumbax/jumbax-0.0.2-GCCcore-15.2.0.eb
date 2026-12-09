@@ -1,0 +1,38 @@
+easyblock = 'PythonBundle'
+
+name = 'jumbax'
+version = '0.0.2'
+
+homepage = 'https://github.com/Griger5/jumbax'
+description = 'Shared Jumbax core and API.'
+
+toolchain = {'name': 'GCCcore', 'version': '15.2.0'}
+
+dependencies = [('Python', '3.14.2')]
+
+exts_default_options = {
+    'source_urls': [PYPI_SOURCE],
+}
+
+exts_list = [
+    ('types-array-api', '1.3.0', {
+        'modulename': 'array_api',
+        'sources': ['types_array_api-%(version)s.tar.gz'],
+    }),
+    ('jumbax-core', version, {
+        'sources': ['jumbax_core-%(version)s.tar.gz'],
+        'modulename': 'jumbax.core',
+    }),
+    ('jumbax-api', version, {
+        'sources': ['jumbax_api-%(version)s.tar.gz'],
+        'modulename': 'jumbax.api',
+    }),
+    (name, version, {'sources': [SOURCE_TAR_GZ], 'modulename': False}),
+]
+
+sanity_check_commands = [
+    'python -c "import jumbax.core, jumbax.api.mpdata; '
+    "from importlib.metadata import version; assert version('jumbax') == '%(version)s'\"",
+]
+
+moduleclass = 'math'

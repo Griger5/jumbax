@@ -1,0 +1,16 @@
+{
+  "jax_cuda12_pjrt-0.10.1-py3-none-manylinux_2_27_aarch64.whl": "07046311b1657ec77cb4b0719a3e3a829194e2e1dd530bbe543182f6a4260ca6",
+  "jax_cuda12_pjrt-0.10.1-py3-none-manylinux_2_27_x86_64.whl": "4c50a469f1b7c2fbba278d5b6932fe33de41f833b333cae28151422ec456857d",
+  "jax_cuda12_plugin-0.10.1-cp314-cp314-manylinux_2_27_aarch64.whl": "7b5a6ca52886d5a17d77aa60505203eb0e2e5871c11e69da6360944161685b3b",
+  "jax_cuda12_plugin-0.10.1-cp314-cp314-manylinux_2_27_x86_64.whl": "7366212ed7cf22958f91c64092268e5749a1ee3e14d9b78b1105fa7fc1af5ed6",
+  "jax_cuda13_pjrt-0.10.1-py3-none-manylinux_2_27_aarch64.whl": "7dd9f518876857e238a9a63abc185b277e9435470cc286b92209ef79d51d03cf",
+  "jax_cuda13_pjrt-0.10.1-py3-none-manylinux_2_27_x86_64.whl": "af8042c7697fb6faa0cc4851d4f5e0504878ea1f6b6fc067255f449016336a6f",
+  "jax_cuda13_plugin-0.10.1-cp314-cp314-manylinux_2_27_aarch64.whl": "b836b1eb29ae3e64d435def9c74b0ced435c3584cc17a29f3ff52c549274a059",
+  "jax_cuda13_plugin-0.10.1-cp314-cp314-manylinux_2_27_x86_64.whl": "a556bd9e68155c7a8a43148fcdd2b582678e2270b86ea1749b1880be0aca7d2e",
+  "jumbax_mpdata_jax-0.0.2.post1.tar.gz": "94124b7a43942b88f51d8ceb5cf5f7ec3f8a0950b2787d2d9d1e555570e0f942",
+  "jumbax_mpdata_jax-0.0.2.tar.gz": "14b74ef026ec2df5d159df035ad7bdc2086371a81432260d95a69326fbf0ede8",
+  "nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_aarch64.whl": "7a950dae01add3b415a5a5cdc4ec818fb5858263e9cca59004bb99fdbbd3a5d6",
+  "nvidia_cublas_cu12-12.9.1.4-py3-none-manylinux_2_27_x86_64.whl": "453611eb21a7c1f2c2156ed9f3a45b691deda0440ec550860290dc901af5b4c2",
+  "nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_aarch64.whl": "c9132cc3f8958447b4910a1720036d9eff5928cc3179b0a51fb6d167c6cc87d8",
+  "nvidia_cudnn_cu12-9.10.2.21-py3-none-manylinux_2_27_x86_64.whl": "949452be657fa16687d0930933f032835951ef0892b37d2d53824d1a84dc97a8"
+}

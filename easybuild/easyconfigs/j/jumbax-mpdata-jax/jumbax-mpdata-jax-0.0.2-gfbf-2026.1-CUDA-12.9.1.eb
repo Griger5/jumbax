@@ -1,0 +1,48 @@
+easyblock = 'PythonBundle'
+
+name = 'jumbax-mpdata-jax'
+version = '0.0.2'
+versionsuffix = '-CUDA-12.9.1'
+
+homepage = 'https://github.com/Griger5/jumbax'
+description = 'Jumbax JAX MPDATA backend for CUDA 12.'
+
+toolchain = {'name': 'gfbf', 'version': '2026.1'}
+
+local_jax_version = '0.10.1'
+dependencies = [
+    ('Python', '3.14.2'),
+    ('jumbax', '0.0.2', '', ('GCCcore', '15.2.0')),
+    ('jax', local_jax_version),
+    ('CUDA', '12.9.1', '', SYSTEM),
+]
+
+exts_list = [
+    ('nvidia-cublas-cu12', '12.9.1.4', {
+        'modulename': 'nvidia.cublas',
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/n/nvidia-cublas-cu12/'],
+        'sources': [f'nvidia_cublas_cu12-%(version)s-py3-none-manylinux_2_27_{ARCH}.whl'],
+    }),
+    ('nvidia-cudnn-cu12', '9.10.2.21', {
+        'modulename': 'nvidia.cudnn',
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/n/nvidia-cudnn-cu12/'],
+        'sources': [f'nvidia_cudnn_cu12-%(version)s-py3-none-manylinux_2_27_{ARCH}.whl'],
+    }),
+    ('jax-cuda12-pjrt', local_jax_version, {
+        'modulename': 'jax_plugins.xla_cuda12',
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/j/jax-cuda12-pjrt/'],
+        'sources': [f'jax_cuda12_pjrt-{local_jax_version}-py3-none-manylinux_2_27_{ARCH}.whl'],
+    }),
+    ('jax-cuda12-plugin', local_jax_version, {
+        'modulename': 'jax_cuda12_plugin',
+        'source_urls': ['https://files.pythonhosted.org/packages/cp314/j/jax-cuda12-plugin/'],
+        'sources': [f'jax_cuda12_plugin-{local_jax_version}-cp314-cp314-manylinux_2_27_{ARCH}.whl'],
+    }),
+    (name, version, {
+        'modulename': 'jax_mpdata',
+        'source_urls': [PYPI_SOURCE],
+        'sources': ['jumbax_mpdata_jax-%(version)s.tar.gz'],
+    }),
+]
+
+moduleclass = 'math'

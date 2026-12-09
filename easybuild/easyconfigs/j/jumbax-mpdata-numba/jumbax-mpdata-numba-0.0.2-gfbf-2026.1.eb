@@ -1,0 +1,48 @@
+easyblock = 'PythonBundle'
+
+name = 'jumbax-mpdata-numba'
+version = '0.0.2'
+
+homepage = 'https://github.com/Griger5/jumbax'
+description = 'Jumbax Numba MPDATA backend.'
+
+toolchain = {'name': 'gfbf', 'version': '2026.1'}
+
+dependencies = [
+    ('Python', '3.14.2'),
+    ('jumbax', version, '', ('GCCcore', '15.2.0')),
+    ('SciPy-bundle', '2026.05'),
+]
+
+local_platform = {
+    'x86_64': 'manylinux2014_x86_64.manylinux_2_17_x86_64',
+    'aarch64': 'manylinux_2_27_aarch64.manylinux_2_28_aarch64',
+}[ARCH]
+
+exts_list = [
+    ('llvmlite', '0.47.0', {
+        'source_urls': ['https://files.pythonhosted.org/packages/cp314/l/llvmlite/'],
+        'sources': [f'llvmlite-%(version)s-cp314-cp314-{local_platform}.whl'],
+    }),
+    ('numba', '0.65.1', {
+        'source_urls': ['https://files.pythonhosted.org/packages/cp314/n/numba/'],
+        'sources': [f'numba-%(version)s-cp314-cp314-{local_platform}.whl'],
+    }),
+    ('pystrict', '1.3', {
+        'modulename': 'pystrict',
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/p/pystrict/'],
+        'sources': ['pystrict-%(version)s-py3-none-any.whl'],
+    }),
+    ('PyMPDATA', '1.7.3', {
+        'modulename': 'PyMPDATA',
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/p/pympdata/'],
+        'sources': ['pympdata-%(version)s-py3-none-any.whl'],
+    }),
+    (name, version, {
+        'modulename': 'numba_mpdata',
+        'source_urls': [PYPI_SOURCE],
+        'sources': ['jumbax_mpdata_numba-%(version)s.tar.gz'],
+    }),
+]
+
+moduleclass = 'math'

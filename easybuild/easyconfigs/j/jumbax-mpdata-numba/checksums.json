@@ -1,0 +1,9 @@
+{
+  "jumbax_mpdata_numba-0.0.2.tar.gz": "94bfbfb1a032140b808a96384258bcd7b6d30fca6f359261b15729f6abd262df",
+  "llvmlite-0.47.0-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "ddbccff2aeaff8670368340a158abefc032fe9b3ccf7d9c496639263d00151aa",
+  "llvmlite-0.47.0-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": "d4a7b778a2e144fc64468fb9bf509ac1226c9813a00b4d7afea5d988c4e22fca",
+  "numba-0.65.1-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl": "71e73029bf53a62cc6afcf96be4bd942290d8b4c55f0a454fb536158115790f7",
+  "numba-0.65.1-cp314-cp314-manylinux_2_27_aarch64.manylinux_2_28_aarch64.whl": "3a07635e0be926b9bdbffb09137c230fb13f6ec0e564914ba937cee12ce3eb35",
+  "pympdata-1.7.3-py3-none-any.whl": "b0e80e4d7a94c32a2198efcff690f6512ca2802707ba592a356ab5005bcbf19c",
+  "pystrict-1.3-py3-none-any.whl": "548c6fb417753f15933f628633fc808f01795ca8048623aae064f5c7eaa0ac42"
+}

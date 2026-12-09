@@ -1,0 +1,22 @@
+easyblock = 'PythonPackage'
+
+name = 'jumbax-mpdata-jax'
+version = '0.0.2.post1'
+
+homepage = 'https://github.com/Griger5/jumbax'
+description = 'Jumbax JAX MPDATA backend.'
+
+toolchain = {'name': 'gfbf', 'version': '2026.1'}
+
+source_urls = [PYPI_SOURCE]
+sources = ['jumbax_mpdata_jax-%(version)s.tar.gz']
+
+dependencies = [
+    ('Python', '3.14.2'),
+    ('jumbax', '0.0.2', '', ('GCCcore', '15.2.0')),
+    ('jax', '0.10.1'),
+]
+
+options = {'modulename': 'jax_mpdata'}
+
+moduleclass = 'math'
