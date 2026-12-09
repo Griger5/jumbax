@@ -10,14 +10,24 @@
 
 set -e
 cd "$SLURM_SUBMIT_DIR"
-module purge
 
-venv="$HOME/eb-5.4.2"
+module purge
+module load python/3.11.5-gcccore-13.2.0
+
+venv="$HOME/eb-5.4.2-py311"
 if [[ ! -x "$venv/bin/python" ]]; then
-    python3 -m venv "$venv"
+    python3.11 -m venv "$venv"
 fi
 source "$venv/bin/activate"
-python -m pip install --no-cache-dir 'easybuild==5.4.2'
+
+if ! python -m pip show easybuild 2>/dev/null | grep -Fxq 'Version: 5.4.2'; then
+    python -m pip install --upgrade pip
+    python -m pip install 'easybuild==5.4.2'
+fi
+
+python --version
+python -m pip --version
+eb --version
 
 export EASYBUILD_PREFIX="${EASYBUILD_PREFIX:-$SCRATCH/jumbax-easybuild}"
 export EASYBUILD_BUILDPATH="$SCRATCH/jumbax-eb-build"
