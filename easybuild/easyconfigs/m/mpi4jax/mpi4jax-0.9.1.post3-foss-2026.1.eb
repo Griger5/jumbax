@@ -1,0 +1,48 @@
+easyblock = 'PythonPackage'
+
+name = 'mpi4jax'
+version = '0.9.1.post3'
+
+homepage = 'https://github.com/mpi4jax/mpi4jax'
+description = 'MPI communication for JAX arrays.'
+
+toolchain = {'name': 'foss', 'version': '2026.1'}
+
+local_setuptools_wheel = 'setuptools-82.0.1-py3-none-any.whl'
+source_urls = [PYPI_SOURCE]
+sources = [
+    SOURCE_TAR_GZ,
+    {
+        'filename': local_setuptools_wheel,
+        'source_urls': ['https://files.pythonhosted.org/packages/py3/s/setuptools/'],
+        'extract_cmd': 'cp "%s" .',
+    },
+]
+
+builddependencies = [
+    ('nanobind', '2.13.0'),
+]
+
+dependencies = [
+    ('Python', '3.14.2'),
+    ('jax', '0.10.1', '', ('gfbf', '2026.1')),
+    ('mpi4py', '4.1.2', '', ('gompi', '2026.1')),
+]
+
+use_pip_for_deps = False
+pip_no_build_isolation = True
+
+local_build_deps = '%(builddir)s/build-dependencies'
+local_empty_toolkit = '%(builddir)s/empty-toolkit'
+
+preinstallopts = f'python -m pip install --no-index --no-deps --upgrade --target "{local_build_deps}" '
+preinstallopts += f'"%(builddir)s/{local_setuptools_wheel}" && '
+preinstallopts += f'mkdir -p "{local_empty_toolkit}" && '
+preinstallopts += f'PYTHONPATH="{local_build_deps}${{PYTHONPATH:+:$PYTHONPATH}}" '
+preinstallopts += 'MPI4JAX_BUILD_MPICC="$EBROOTOPENMPI/bin/mpicc" '
+preinstallopts += f'CMPLR_ROOT="{local_empty_toolkit}" '
+preinstallopts += f'CUDA_PATH="{local_empty_toolkit}" '
+
+sanity_check_commands = ['python -c "import mpi4jax._src.xla_bridge.mpi_xla_bridge_cpu"']
+
+moduleclass = 'lib'
