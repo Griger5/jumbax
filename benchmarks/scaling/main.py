@@ -1,5 +1,3 @@
-"""CPU/GPU strong and weak scaling of the JAX MPI solver."""
-
 import argparse
 import json
 import os
@@ -22,6 +20,13 @@ def resolve_path(path_str: str, base_dir: Path = BASE_DIR) -> Path:
 def load_config(path: Path) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
+
+def load_run_config(path: Path) -> dict:
+    path = path.resolve()
+    config = load_config(path)
+    for key in ("data_dir", "reuse_data_dir", "results_dir"):
+        config[key] = str(resolve_path(config[key], path.parent))
+    return config
 
 def select_ranks(config: dict, mode: str, ranks: list) -> list:
     configured = config[f"{mode}_ranks"]
@@ -110,8 +115,7 @@ if __name__ == "__main__":
     if any(int(os.environ.get(key, "1")) > 1 for key in ("OMPI_COMM_WORLD_SIZE", "PMI_SIZE", "PMIX_SIZE")):
         parser.error("Run this driver once with python; it launches MPI itself")
 
-    config_path = args.config.resolve()
-    config = load_config(config_path)
+    config = load_run_config(args.config)
     modes = ["strong", "weak"] if args.scaling == "all" else [args.scaling]
     ranks_by_mode = {mode: select_ranks(config, mode, args.ranks) for mode in modes}
 
@@ -129,9 +133,6 @@ if __name__ == "__main__":
     for key in ("strong_shape", "weak_local_shape"):
         if len(config[key]) != 2 or any(n < config["halo"] for n in config[key]):
             raise ValueError(f"{key} must contain two dimensions >= halo")
-
-    for key in ("data_dir", "reuse_data_dir", "results_dir"):
-        config[key] = str(resolve_path(config[key], config_path.parent))
 
     results_dir = Path(config["results_dir"]) / "scaling"
     job_id = os.environ.get("SLURM_JOB_ID")

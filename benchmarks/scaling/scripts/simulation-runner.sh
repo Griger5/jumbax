@@ -20,23 +20,29 @@ fi
 
 mkdir -p benchmarks/results/scaling
 
+completed_jobs=$("$VIRTUAL_ENV/bin/python" -m benchmarks.scaling.completed_jobs "$config")
+
 run() {
     local scaling=$1
-    local count nodes per_node
+    local count job_name nodes per_node
     shift
 
     for count in "$@"; do
-        sbatch --account="$cpu_account" --partition=plgrid --nodes="$count" --ntasks="$count" --ntasks-per-node=1 \
-            --cpus-per-task=1 --mem=3850M \
-            --job-name="scaling_cpu_${scaling}_p${count}" \
-            benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" cpu "$scaling"
+        job_name="scaling_cpu_${scaling}_p${count}"
+        if grep -Fxq -- "$job_name" <<< "$completed_jobs"; then
+            echo "Skipping $job_name (result exists)"
+        else
+            sbatch --account="$cpu_account" --partition=plgrid --nodes="$count" --ntasks="$count" --ntasks-per-node=1 --cpus-per-task=1 --mem=3850M --job-name="$job_name" benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" cpu "$scaling"
+        fi
 
-        nodes=$(( (count + 7) / 8 ))
-        per_node=$(( (count + nodes - 1) / nodes ))
-        sbatch --account="$gpu_account" --partition=plgrid-gpu-v100 --nodes="$nodes" --ntasks="$count" \
-            --cpus-per-task=4 --mem="$(( 5 * per_node ))G" \
-            --ntasks-per-node="$per_node" --gres="gpu:$per_node" --job-name="scaling_gpu_${scaling}_p${count}" \
-            benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" gpu "$scaling"
+        job_name="scaling_gpu_${scaling}_p${count}"
+        if grep -Fxq -- "$job_name" <<< "$completed_jobs"; then
+            echo "Skipping $job_name (result exists)"
+        else
+            nodes=$(( (count + 7) / 8 ))
+            per_node=$(( (count + nodes - 1) / nodes ))
+            sbatch --account="$gpu_account" --partition=plgrid-gpu-v100 --nodes="$nodes" --ntasks="$count" --cpus-per-task=4 --mem="$(( 5 * per_node ))G" --ntasks-per-node="$per_node" --gres="gpu:$per_node" --job-name="$job_name" benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" gpu "$scaling"
+        fi
     done
 }
 

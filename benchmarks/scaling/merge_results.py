@@ -1,5 +1,3 @@
-"""Merge scaling jobs and compute speedup and efficiency."""
-
 import argparse
 from pathlib import Path
 
