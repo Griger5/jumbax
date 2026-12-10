@@ -9,10 +9,9 @@ fi
 
 make_grid() {
     local nx=$1 ny=$2
-    local output="benchmarks/scaling/data/gaussian2d_${nx}x${ny}_3.nc"
+    local output_dir=benchmarks/scaling/data
 
-    test -f "$output" || python benchmarks/common/create_data.py \
-        --nx "$nx" --ny "$ny" --steps 10 --n-iters 3 --output "$output"
+    python benchmarks/common/create_data.py --nx "$nx" --ny "$ny" --steps 10 --n-iters 3 --output-dir "$output_dir"
 }
 
 make_grid 8192 8192
