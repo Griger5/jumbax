@@ -1,0 +1,31 @@
+{
+    "strong_ranks": [
+        1,
+        2,
+        4
+    ],
+    "weak_ranks": [
+        1,
+        2,
+        4
+    ],
+    "strong_shape": [
+        1024,
+        1024
+    ],
+    "weak_local_shape": [
+        1024,
+        1024
+    ],
+    "nt": 10,
+    "n_iters": 3,
+    "halo": 1,
+    "dtype": "float32",
+    "warmup": 1,
+    "repeats": 3,
+    "gpu_sample_interval_ms": 500,
+    "data_dir": "data",
+    "reuse_data_dir": "../common/data",
+    "results_dir": "../results",
+    "timeout_seconds": 600
+}
