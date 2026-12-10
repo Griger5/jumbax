@@ -2,8 +2,8 @@
 
 set -e
 
-cpu_account=""
-gpu_account=""
+cpu_account="plgjumbax-cpu"
+gpu_account="plgjumbax-gpu"
 
 if (( $# == 0 )); then
     config=benchmarks/scaling/config.ares.json
@@ -29,14 +29,14 @@ run() {
         sbatch --account="$cpu_account" --partition=plgrid --nodes="$count" --ntasks="$count" --ntasks-per-node=1 \
             --cpus-per-task=1 --mem=3850M \
             --job-name="scaling_cpu_${scaling}_p${count}" \
-            benchmarks/scaling/scripts/sbatch_sim_runner.sh "$config" cpu "$scaling"
+            benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" cpu "$scaling"
 
         nodes=$(( (count + 7) / 8 ))
         per_node=$(( (count + nodes - 1) / nodes ))
         sbatch --account="$gpu_account" --partition=plgrid-gpu-v100 --nodes="$nodes" --ntasks="$count" \
             --cpus-per-task=4 --mem="$(( 5 * per_node ))G" \
             --ntasks-per-node="$per_node" --gres="gpu:$per_node" --job-name="scaling_gpu_${scaling}_p${count}" \
-            benchmarks/scaling/scripts/sbatch_sim_runner.sh "$config" gpu "$scaling"
+            benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" gpu "$scaling"
     done
 }
 
