@@ -1,0 +1,28 @@
+{
+    "strong_ranks": [
+        1,
+        2
+    ],
+    "weak_ranks": [
+        1,
+        2
+    ],
+    "strong_shape": [
+        64,
+        64
+    ],
+    "weak_local_shape": [
+        64,
+        64
+    ],
+    "nt": 2,
+    "n_iters": 3,
+    "halo": 1,
+    "dtype": "float32",
+    "warmup": 1,
+    "repeats": 1,
+    "data_dir": "../../benchmarks/scaling/data",
+    "reuse_data_dir": "../../benchmarks/common/data",
+    "results_dir": "../../benchmarks/results",
+    "timeout_seconds": 120
+}

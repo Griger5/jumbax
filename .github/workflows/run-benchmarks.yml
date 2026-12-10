@@ -126,3 +126,32 @@ jobs:
 
       - name: Run benchmark
         run: python -m benchmarks.independent_fields.main --config .github/configs/independent_fields_benchmark_config_ci.json
+
+  scaling:
+    name: Run Strong vs. Weak scaling benchmark on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install MPI and build dependencies
+        run: python -m pip install -c benchmarks/constraints.txt openmpi mpi4py "setuptools>=82.0.1" wheel "nanobind>=2.0.0" jax
+
+      - name: Install jumbax
+        run: python -m pip install -c benchmarks/constraints.txt --no-build-isolation -e ./jumbax/core -e ./jumbax/api -e ./jumbax/jax/mpdata -e ".[mpdata-jax-mpi]"
+
+      - name: Install benchmark dependencies
+        run: python -m pip install -r benchmarks/requirements.txt
+
+      - name: Generate the two-rank weak-scaling input
+        run: python benchmarks/common/create_data.py --nx 128 --ny 64 --steps 2 --n-iters 3 --output-dir benchmarks/scaling/data
+
+      - name: Run benchmark
+        run: python -m benchmarks.scaling.main --config .github/configs/scaling_benchmark_config_ci.json --device cpu
