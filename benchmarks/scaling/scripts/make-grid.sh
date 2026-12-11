@@ -15,6 +15,6 @@ make_grid() {
 }
 
 make_grid 8192 8192
-for ranks in 2 4 8 16 20 25 32 40 50; do
+for ranks in 1 2 4 8 16 20 25 32 40 50; do
     make_grid "$((1024 * ranks))" 1024
 done
