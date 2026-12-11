@@ -1,6 +1,6 @@
 #!/bin/bash
 
-#SBATCH --time=00:10:00
+#SBATCH --time=00:20:00
 #SBATCH --output=benchmarks/results/scaling/%x_%j.log
 #SBATCH --export=ALL
 
