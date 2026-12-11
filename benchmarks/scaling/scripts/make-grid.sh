@@ -11,7 +11,7 @@ make_grid() {
     local nx=$1 ny=$2
     local output_dir=benchmarks/scaling/data
 
-    python benchmarks/common/create_data.py --nx "$nx" --ny "$ny" --steps 10 --n-iters 3 --output-dir "$output_dir"
+    python benchmarks/common/create_data.py --nx "$nx" --ny "$ny" --steps 36 --n-iters 3 --output-dir "$output_dir"
 }
 
 make_grid 8192 8192
