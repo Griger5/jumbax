@@ -32,7 +32,7 @@ run() {
         if grep -Fxq -- "$job_name" <<< "$completed_jobs"; then
             echo "Skipping $job_name (result exists)"
         else
-            sbatch --account="$cpu_account" --partition=plgrid --nodes="$count" --ntasks="$count" --ntasks-per-node=1 --cpus-per-task=1 --mem=3850M --job-name="$job_name" benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" cpu "$scaling"
+            sbatch --account="$cpu_account" --partition=plgrid --nodes="$count" --ntasks="$count" --ntasks-per-node=1 --cpus-per-task=1 --mem="$(( count <= 2 ? 10240 : 7700 ))M" --job-name="$job_name" benchmarks/scaling/scripts/sbatch-sim-runner.sh "$config" cpu "$scaling"
         fi
 
         job_name="scaling_gpu_${scaling}_p${count}"
