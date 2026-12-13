@@ -11,7 +11,6 @@ from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
 from .implementation import solve, solve_batch
 
-
 @add_mpdata_backend("jax")
 class JaxMPDATABackend(MPDATABackend):
     name = "jax_mpdata"

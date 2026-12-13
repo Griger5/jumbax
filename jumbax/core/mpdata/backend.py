@@ -4,9 +4,10 @@ from typing import ClassVar
 
 from array_api.latest import Array
 
-from jumbax.core.mpdata.config import MPDATAConfig, BatchedFields
+from jumbax.core.mpdata.config import MPDATAConfig
 
 class MPDATABackend():
+    name: ClassVar[str]
     supports_mpi: ClassVar[bool]
     supports_n_threads: ClassVar[bool]
     supports_batched: ClassVar[bool]
