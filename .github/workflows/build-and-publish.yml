@@ -79,7 +79,7 @@ jobs:
           CIBW_ARCHS: auto64
           CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
           CIBW_MANYLINUX_AARCH64_IMAGE: manylinux_2_28
-          CIBW_BEFORE_ALL: 'bash "{package}/scripts/install-native-dependencies.sh"'
+          CIBW_BEFORE_ALL: 'if [ -f "{package}/scripts/install-native-dependencies.sh" ]; then bash "{package}/scripts/install-native-dependencies.sh"; fi'
           CIBW_ENVIRONMENT_LINUX: >-
             CMAKE_ARGS='-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_DEFAULT_CMP0074=NEW -DCMAKE_POLICY_DEFAULT_CMP0167=OLD'
             CMAKE_PREFIX_PATH=/usr/local
