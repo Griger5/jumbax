@@ -6,7 +6,7 @@ import jax.numpy as jnp
 import mpi4jax
 from mpi4py import MPI
 
-from .implementation import _pad_field, _solve_impl, _unpad_field, fill_halos as fill_periodic_halos
+from .implementation import _pad_field, _solve_impl
 
 def _fill_halos_axis(psi, halo, axis, comm):
     psi = jnp.moveaxis(psi, axis, 0)
@@ -64,16 +64,14 @@ def _domain_decomposition_slices(global_shape, dims, coords):
 
     return starts, local_sizes
 
-def _partition_fields(psi_global, C_global, starts, local_sizes, halo):
+def _partition_fields(psi_global, C_global_padded, starts, local_sizes, halo):
     ndim = psi_global.ndim
 
-    psi_slice = tuple(slice(starts[axis], starts[axis] + local_sizes[axis] + 2 * halo) for axis in range(ndim))
-
-    psi_local = psi_global[psi_slice]
+    psi_slice = tuple(slice(starts[axis], starts[axis] + local_sizes[axis]) for axis in range(ndim))
+    psi_local = jnp.pad(psi_global[psi_slice], [(halo, halo)] * ndim)
 
     C_local = []
-
-    for vel_axis, C_axis_global in enumerate(C_global):
+    for vel_axis, C_axis_global in enumerate(C_global_padded):
         C_slice = tuple(slice(starts[axis], starts[axis] + local_sizes[axis] + 2 * halo + (1 if axis == vel_axis else 0)) for axis in range(ndim))
 
         C_local.append(C_axis_global[C_slice])
@@ -97,21 +95,18 @@ def _gather_global(psi_local, halo, global_shape, comm):
     psi_tile = jnp.pad(psi_inner, pad_widths)
     gathered = mpi4jax.allgather(psi_tile, comm=comm)
 
-    padded_global_shape = tuple(global_shape[axis] + 2 * halo for axis in range(ndim))
-
-    psi_full = jnp.zeros(padded_global_shape, dtype=psi_inner.dtype)
+    psi_full = jnp.zeros(global_shape, dtype=psi_inner.dtype)
 
     for source in range(size):
         source_coords = comm.Get_coords(source)
-
         source_starts, source_sizes = _domain_decomposition_slices(global_shape, dims, source_coords)
 
         src_slice = tuple(slice(0, source_sizes[axis]) for axis in range(ndim))
-        dst_slice = tuple(slice(halo + source_starts[axis], halo + source_starts[axis] + source_sizes[axis]) for axis in range(ndim))
+        dst_slice = tuple(slice(source_starts[axis], source_starts[axis] + source_sizes[axis]) for axis in range(ndim))
 
         psi_full = psi_full.at[dst_slice].set(gathered[source][src_slice])
 
-    return fill_periodic_halos(psi_full, halo)
+    return psi_full
 
 def make_mpi_solver(n_dims):
     dims = MPI.Compute_dims(MPI.COMM_WORLD.Get_size(), [0] * n_dims)
@@ -124,24 +119,21 @@ def make_mpi_solver(n_dims):
         static_argnames=("halo", "n_iters"),
         donate_argnums=(0,),
     )
-    def _solve_mpi_padded(psi_global, C_global, nt, halo=1, n_iters=1):
+    def _solve_mpi_padded(psi_global, C_global_padded, nt, halo=1, n_iters=1):
         dims, _, coords = comm.Get_topo()
-
-        global_shape = tuple(psi_global.shape[axis] - 2 * halo for axis in range(psi_global.ndim))
+        global_shape = psi_global.shape
 
         starts, local_sizes = _domain_decomposition_slices(global_shape, dims, coords)
 
-        psi_local, C_local = _partition_fields(psi_global, C_global, starts, local_sizes, halo)
+        psi_local, C_local = _partition_fields(psi_global, C_global_padded, starts, local_sizes, halo)
 
         psi_local = _solve_impl(psi_local, C_local, nt, halo, n_iters, fill_halos_fn=fill_halos_fn)
 
         return _gather_global(psi_local, halo, global_shape, comm)
 
     def solve_mpi(psi_global, C_global, nt, halo=1, n_iters=1):
-        psi_global_padded = _pad_field(psi_global, halo)
         C_global_padded = _pad_field(C_global, halo)
-        res_padded = _solve_mpi_padded(psi_global_padded, C_global_padded, nt, halo, n_iters)
 
-        return _unpad_field(res_padded, halo)
+        return _solve_mpi_padded(psi_global, C_global_padded, nt, halo, n_iters)
 
     return comm, solve_mpi
