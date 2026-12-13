@@ -116,8 +116,7 @@ def make_mpi_solver(n_dims):
 
     @partial(
         jax.jit,
-        static_argnames=("halo", "n_iters"),
-        donate_argnums=(0,),
+        static_argnames=("halo", "n_iters")
     )
     def _solve_mpi_padded(psi_global, C_global_padded, nt, halo=1, n_iters=1):
         dims, _, coords = comm.Get_topo()
