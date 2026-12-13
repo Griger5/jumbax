@@ -1,5 +1,6 @@
+from .array_api import array_api_cast
 from .backend_registry import BackendRegistry
 from .dtypes import Dtype
 from .env_manager import EnvContextManager
 
-__all__ = ["BackendRegistry", "Dtype", "EnvContextManager"]
+__all__ = ["BackendRegistry", "Dtype", "EnvContextManager", "array_api_cast"]
