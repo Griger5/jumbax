@@ -1,0 +1,29 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jumbax-cosine-jax"
+version = "0.0.1"
+license = "MIT"
+description = "JAX cosine backend"
+requires-python = ">=3.9"
+dependencies = [
+    "jax>=0.10.1",
+    "jaxlib>=0.10.1",
+    "jumbax-core>=0.0.4"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["jax_cosine*"]
+
+[project.optional-dependencies]
+cuda12 = ["jax[cuda12]>=0.10.1"]
+cuda13 = ["jax[cuda13]>=0.10.1"]
+
+[project.entry-points."jumbax.backends.cosine"]
+jax = "jax_cosine.backend"

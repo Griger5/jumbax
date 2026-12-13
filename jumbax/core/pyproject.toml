@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax-core"
-version = "0.0.3"
+version = "0.0.4"
 license = "MIT"
 dependencies = [
     "types-array-api",
@@ -12,5 +12,5 @@ dependencies = [
 ]
 
 [tool.setuptools]
-packages = ["jumbax.core", "jumbax.core.common", "jumbax.core.mpdata"]
+packages = ["jumbax.core", "jumbax.core.common", "jumbax.core.mpdata", "jumbax.core.cosine"]
 package-dir = { "jumbax.core" = "." }

@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax"
-version = "0.0.3"
+version = "0.0.4"
 license = "MIT"
 description = "J* Unified Multi-Backend Algorithms Experiment: A multi-algorithm, multi-backend scientific computing library"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
     "jumbax-core>=0.0.3",
-    "jumbax-api>=0.0.2"
+    "jumbax-api>=0.0.3"
 ]
 
 [project.optional-dependencies]
@@ -23,9 +23,18 @@ mpdata-numba = ["jumbax-mpdata-numba>=0.0.3"]
 mpdata-fortran = ["jumbax-mpdata-fortran>=0.0.3"]
 mpdata-cpp = ["jumbax-mpdata-cpp>=0.0.3"]
 
+cosine-jax = ["jumbax-cosine-jax>=0.0.1"]
+cosine-jax-cuda12 = ["jumbax-cosine-jax[cuda12]>=0.0.1"]
+cosine-jax-cuda13 = ["jumbax-cosine-jax[cuda13]>=0.0.1"]
+cosine-numba = ["jumbax-cosine-numba>=0.0.1"]
+cosine-fortran = ["jumbax-cosine-fortran>=0.0.1"]
+cosine-cpp = ["jumbax-cosine-cpp>=0.0.1"]
+
 mpdata = ["jumbax[mpdata-jax,mpdata-numba,mpdata-fortran,mpdata-cpp]"]
+cosine = ["jumbax[cosine-jax,cosine-numba,cosine-fortran,cosine-cpp]"]
 all = [
-    "jumbax[mpdata]"
+    "jumbax[mpdata]",
+    "jumbax[cosine]"
 ]
 
 [tool.setuptools]
