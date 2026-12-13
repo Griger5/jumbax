@@ -6,6 +6,7 @@ from array_api.latest import Array
 from jumbax.core.cosine.config import CosineConfig
 
 class CosineBackend:
+    name: ClassVar[str]
     supports_n_threads: ClassVar[bool]
 
     def __init__(self):
