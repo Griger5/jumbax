@@ -3,6 +3,7 @@ import numpy as np
 from array_api.latest import Array
 
 from jumbax.core.common import array_api_cast
+from jumbax.core.common.dtypes import FLOATS
 from jumbax.core.cosine import CosineBackend, CosineConfig
 from jumbax.core.cosine.available_backends import add_cosine_backend
 
@@ -11,6 +12,7 @@ from .implementation import cos_flat
 @add_cosine_backend("numba")
 class NumbaCosineBackend(CosineBackend):
     name = "numba_cosine"
+    supported_dtypes = FLOATS
     supports_n_threads = True
 
     def setup(self, options: CosineConfig):

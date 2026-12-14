@@ -4,6 +4,7 @@ import numpy as np
 from array_api.latest import Array
 
 from jumbax.core.common import Dtype, array_api_cast
+from jumbax.core.common.dtypes import FLOATS
 from jumbax.core.mpdata import MPDATABackend, MPDATAConfig, BoundaryCondition
 from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
@@ -13,6 +14,7 @@ from PyMPDATA.boundary_conditions import Periodic
 @add_mpdata_backend("numba")
 class NumbaMPDATABackend(MPDATABackend):
     name = "numba_mpdata"
+    supported_dtypes = FLOATS
     supports_mpi = False
     supports_n_threads = True
     supports_batched = False

@@ -14,10 +14,10 @@ class BatchedFields(Enum):
 
 @dataclass
 class MPDATAConfig:
+    dtype: dtypes.Dtype
     n_dims: int
     n_iters: int
     epsilon: float
-    dtype: dtypes.Dtype
     halo: int
     boundary_conditions: list[BoundaryCondition]
 

@@ -6,6 +6,7 @@ from array_api.latest import Array
 from jax._src.typing import DLDeviceType
 
 from jumbax.core.common import array_api_cast, Dtype
+from jumbax.core.common.dtypes import ALL_FLOATS
 from jumbax.core.mpdata import MPDATABackend, MPDATAConfig, BatchedFields
 from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
@@ -14,10 +15,10 @@ from .implementation import solve, solve_batch
 @add_mpdata_backend("jax")
 class JaxMPDATABackend(MPDATABackend):
     name = "jax_mpdata"
+    supported_dtypes = ALL_FLOATS
     supports_mpi = True
     supports_n_threads = False
     supports_batched = True
-    supported_dtypes = (Dtype.float32, Dtype.float64)
 
     def __init__(self):
         super().__init__()

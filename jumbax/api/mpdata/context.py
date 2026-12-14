@@ -21,6 +21,8 @@ def MPDATAContext(backend: str, *, config: MPDATAConfig):
         if config.batched != BatchedFields.NONE:
             instance.require_batched()
 
+        instance.check_dtype(config.dtype)
+
         instance.setup(config)
         yield instance
     finally:

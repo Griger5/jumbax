@@ -17,6 +17,8 @@ def CosineContext(backend: str, *, config: CosineConfig):
         if config.n_threads is not None:
             instance.require_n_threads()
 
+        instance.check_dtype(config.dtype)
+
         instance.setup(config)
         yield instance
     finally:

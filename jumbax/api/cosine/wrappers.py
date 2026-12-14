@@ -13,4 +13,6 @@ def setup_cosine(backend: str, *, dtype: Dtype, n_threads: Optional[int] =  None
         yield
 
 def calculate_cosine(array: Array) -> Array:
-    return _COSINE_CURRENT_BACKEND.get().cosine(array)
+    backend = _COSINE_CURRENT_BACKEND.get()
+    backend.require_array_dtype(array)
+    return backend.cosine(array)
