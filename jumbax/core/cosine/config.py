@@ -1,9 +1,8 @@
 from dataclasses import dataclass
 from typing import Optional
 
-from jumbax.core.common import dtypes
+from jumbax.core.common.config import Config
 
 @dataclass
-class CosineConfig:
-    dtype: dtypes.Dtype
+class CosineConfig(Config):
     n_threads: Optional[int]

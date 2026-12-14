@@ -1,28 +1,10 @@
 from contextlib import contextmanager
 
+from jumbax.core.common import backend_context
 from jumbax.core.cosine.available_backends import COSINE_BACKENDS, _COSINE_CURRENT_BACKEND
 from jumbax.core.cosine import CosineConfig
 
 @contextmanager
 def CosineContext(backend: str, *, config: CosineConfig):
-    available = COSINE_BACKENDS.available()
-
-    if backend not in available:
-        raise ValueError(f"Unknown backend {backend!r}; choose from {list(available)}")
-
-    instance = available[backend]()
-    token = _COSINE_CURRENT_BACKEND.set(instance)
-    
-    try:
-        if config.n_threads is not None:
-            instance.require_n_threads()
-
-        instance.check_dtype(config.dtype)
-
-        instance.setup(config)
+    with backend_context(backend, config, COSINE_BACKENDS, _COSINE_CURRENT_BACKEND) as instance:
         yield instance
-    finally:
-        try:
-            instance.teardown()
-        finally:
-            _COSINE_CURRENT_BACKEND.reset(token)
