@@ -1,5 +1,5 @@
 {
-    "data_dir": "../implementations_comparison/data",
+    "data_dir": "../common/data",
     "field_size": 1024,
     "case_id": 1,
     "nt": 50,
@@ -8,7 +8,7 @@
     "warmup": 3,
     "kernels": [
         "mpdata",
-        "sin"
+        "cosine"
     ],
     "precisions": [
         "float32",

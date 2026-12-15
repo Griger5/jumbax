@@ -16,6 +16,6 @@ class JaxCosineBackend(CosineBackend):
 
     def cosine(self, array: Array) -> Array:
         with array_api_cast((array,), jnp) as ((array,), restore):
-            result = cosine(array)
-
+            result = cosine(array, self.options.n_iters)
+            
             return restore(result)
