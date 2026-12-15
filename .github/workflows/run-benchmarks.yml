@@ -127,6 +127,29 @@ jobs:
       - name: Run benchmark
         run: python -m benchmarks.independent_fields.main --config .github/configs/independent_fields_benchmark_config_ci.json
 
+  floating_point_precision:
+    name: Run floating point precision benchmark on ${{ matrix.os }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, ubuntu-24.04-arm, macos-15]
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+
+      - name: Install jumbax
+        run: python -m pip install -c benchmarks/constraints.txt -e ./jumbax/core -e ./jumbax/api -e ./jumbax/jax/mpdata -e ./jumbax/jax/cosine -e ".[mpdata-jax,cosine-jax]"
+
+      - name: Install benchmark dependencies
+        run: python -m pip install -r benchmarks/requirements.txt
+
+      - name: Run benchmark
+        run: python -m benchmarks.floating_point_precision.main --config .github/configs/floating_point_precision_benchmark_config_ci.json
+
   scaling:
     name: Run Strong vs. Weak scaling benchmark on ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
