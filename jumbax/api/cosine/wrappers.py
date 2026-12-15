@@ -8,8 +8,8 @@ from jumbax.core.cosine.available_backends import _COSINE_CURRENT_BACKEND
 from jumbax.core.common.dtypes import Dtype
 
 @contextmanager
-def setup_cosine(backend: str, *, dtype: Dtype, n_threads: Optional[int] =  None):
-    with CosineContext(backend, config=CosineConfig(dtype, n_threads)):
+def setup_cosine(backend: str, *, dtype: Dtype, n_iters: int = 1, n_threads: Optional[int] =  None):
+    with CosineContext(backend, config=CosineConfig(dtype, n_iters, n_threads)):
         yield
 
 def calculate_cosine(array: Array) -> Array:
