@@ -3,10 +3,11 @@ from typing import ClassVar
 
 from array_api.latest import Array
 
+from jumbax.core.common import Backend
 from jumbax.core.common.dtypes import Dtype
 from jumbax.core.cosine.config import CosineConfig
 
-class CosineBackend:
+class CosineBackend(Backend):
     name: ClassVar[str]
     supported_dtypes: ClassVar[tuple[Dtype, ...]]
     supports_n_threads: ClassVar[bool]
