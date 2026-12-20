@@ -1,0 +1,925 @@
+{
+    "best_seconds": 9.092908138001803,
+    "best_seconds_per_step": 0.2525807816111612,
+    "config": {
+        "data_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/scaling/data",
+        "dtype": "float32",
+        "gpu_sample_interval_ms": 100,
+        "halo": 1,
+        "n_iters": 3,
+        "nt": 36,
+        "repeats": 3,
+        "results_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/results",
+        "reuse_data_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/common/data",
+        "strong_ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+        ],
+        "strong_shape": [
+            8192,
+            8192
+        ],
+        "timeout_seconds": 1800,
+        "warmup": 1,
+        "weak_local_shape": [
+            1024,
+            1024
+        ],
+        "weak_ranks": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            20,
+            25,
+            32,
+            40,
+            50
+        ]
+    },
+    "data_path": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/scaling/data/gaussian2d_8192x8192_3.nc",
+    "device": "cpu",
+    "dtype": "float32",
+    "global_shape": [
+        8192,
+        8192
+    ],
+    "max_rank_seconds_by_repeat": [
+        9.092908138001803,
+        9.305680090998067,
+        9.114490603002196
+    ],
+    "median_seconds_per_step": 0.25318029452783875,
+    "n_iters": 3,
+    "nodes": 34,
+    "python_executable": "/net/afscra/people/plgracadamus/jumbax-venv/bin/python",
+    "rank_results": [
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0017",
+            "rank": 0,
+            "times": [
+                8.992529606999597,
+                9.305680090998067,
+                9.10891454800003
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0020",
+            "rank": 1,
+            "times": [
+                9.069617350003682,
+                9.255457292994834,
+                9.113962593997712
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0021",
+            "rank": 2,
+            "times": [
+                9.072468518999813,
+                9.256684592000965,
+                9.111773201002507
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0025",
+            "rank": 3,
+            "times": [
+                9.080023574999359,
+                9.250438368999312,
+                9.114490603002196
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0030",
+            "rank": 4,
+            "times": [
+                9.075613020002493,
+                9.2531468629968,
+                9.110016815000563
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0032",
+            "rank": 5,
+            "times": [
+                9.084340282002813,
+                9.244663733996276,
+                9.111102743998345
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0417",
+            "rank": 6,
+            "times": [
+                9.081651262997184,
+                9.260747013002401,
+                9.102374217000033
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0420",
+            "rank": 7,
+            "times": [
+                9.092908138001803,
+                9.24707231499633,
+                9.112963917999878
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0421",
+            "rank": 8,
+            "times": [
+                9.08325619900279,
+                9.261864138999954,
+                9.102166415003012
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0422",
+            "rank": 9,
+            "times": [
+                9.084704370001418,
+                9.265508364998823,
+                9.102606337997713
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0424",
+            "rank": 10,
+            "times": [
+                9.082503222998639,
+                9.258840757000144,
+                9.106856550002703
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0427",
+            "rank": 11,
+            "times": [
+                9.07411305000278,
+                9.269739496005059,
+                9.09919914099737
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0428",
+            "rank": 12,
+            "times": [
+                9.074468930000876,
+                9.26004593900143,
+                9.110134103000746
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0609",
+            "rank": 13,
+            "times": [
+                9.078286167998158,
+                9.259737673000927,
+                9.10173753699928
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0610",
+            "rank": 14,
+            "times": [
+                9.077868669999589,
+                9.25669294999534,
+                9.10415617000399
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0611",
+            "rank": 15,
+            "times": [
+                9.076000498998837,
+                9.262863406000179,
+                9.104306631001236
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0612",
+            "rank": 16,
+            "times": [
+                9.079733136000868,
+                9.259042994999618,
+                9.10615186099676
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0614",
+            "rank": 17,
+            "times": [
+                9.076971718997811,
+                9.259393414999067,
+                9.105214277999039
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0615",
+            "rank": 18,
+            "times": [
+                9.075130309996894,
+                9.258627078001155,
+                9.103951115997916
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0616",
+            "rank": 19,
+            "times": [
+                9.078311973000382,
+                9.265301356997952,
+                9.103434788001323
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0617",
+            "rank": 20,
+            "times": [
+                9.070326446999388,
+                9.262275814005989,
+                9.113032180001028
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0619",
+            "rank": 21,
+            "times": [
+                9.074117915995885,
+                9.26108706699597,
+                9.105254505993798
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0620",
+            "rank": 22,
+            "times": [
+                9.079760923996218,
+                9.25946283799567,
+                9.103904434996366
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0621",
+            "rank": 23,
+            "times": [
+                9.08251571499568,
+                9.261191851001058,
+                9.109397371998057
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0622",
+            "rank": 24,
+            "times": [
+                9.076305285998387,
+                9.259233841003152,
+                9.109524574007082
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0658",
+            "rank": 25,
+            "times": [
+                9.074971203001041,
+                9.258888582000509,
+                9.108372625996708
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0659",
+            "rank": 26,
+            "times": [
+                9.070519596993108,
+                9.267618756995944,
+                9.104527662006149
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0664",
+            "rank": 27,
+            "times": [
+                9.076353060001566,
+                9.267450794002798,
+                9.103098778003186
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0667",
+            "rank": 28,
+            "times": [
+                9.075737787003163,
+                9.25874468999973,
+                9.11004692500137
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0668",
+            "rank": 29,
+            "times": [
+                9.08161941900471,
+                9.263579921993369,
+                9.10810797799786
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0669",
+            "rank": 30,
+            "times": [
+                9.073245941006462,
+                9.262056031999236,
+                9.11031803500373
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0670",
+            "rank": 31,
+            "times": [
+                9.077954848995432,
+                9.25856318899605,
+                9.113464844005648
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0671",
+            "rank": 32,
+            "times": [
+                9.07295263499691,
+                9.261466190997453,
+                9.111441881999781
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0672",
+            "rank": 33,
+            "times": [
+                9.079615298000135,
+                9.24979271600023,
+                9.11432140100078
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        }
+    ],
+    "rank_seconds_by_repeat": [
+        [
+            8.992529606999597,
+            9.069617350003682,
+            9.072468518999813,
+            9.080023574999359,
+            9.075613020002493,
+            9.084340282002813,
+            9.081651262997184,
+            9.092908138001803,
+            9.08325619900279,
+            9.084704370001418,
+            9.082503222998639,
+            9.07411305000278,
+            9.074468930000876,
+            9.078286167998158,
+            9.077868669999589,
+            9.076000498998837,
+            9.079733136000868,
+            9.076971718997811,
+            9.075130309996894,
+            9.078311973000382,
+            9.070326446999388,
+            9.074117915995885,
+            9.079760923996218,
+            9.08251571499568,
+            9.076305285998387,
+            9.074971203001041,
+            9.070519596993108,
+            9.076353060001566,
+            9.075737787003163,
+            9.08161941900471,
+            9.073245941006462,
+            9.077954848995432,
+            9.07295263499691,
+            9.079615298000135
+        ],
+        [
+            9.305680090998067,
+            9.255457292994834,
+            9.256684592000965,
+            9.250438368999312,
+            9.2531468629968,
+            9.244663733996276,
+            9.260747013002401,
+            9.24707231499633,
+            9.261864138999954,
+            9.265508364998823,
+            9.258840757000144,
+            9.269739496005059,
+            9.26004593900143,
+            9.259737673000927,
+            9.25669294999534,
+            9.262863406000179,
+            9.259042994999618,
+            9.259393414999067,
+            9.258627078001155,
+            9.265301356997952,
+            9.262275814005989,
+            9.26108706699597,
+            9.25946283799567,
+            9.261191851001058,
+            9.259233841003152,
+            9.258888582000509,
+            9.267618756995944,
+            9.267450794002798,
+            9.25874468999973,
+            9.263579921993369,
+            9.262056031999236,
+            9.25856318899605,
+            9.261466190997453,
+            9.24979271600023
+        ],
+        [
+            9.10891454800003,
+            9.113962593997712,
+            9.111773201002507,
+            9.114490603002196,
+            9.110016815000563,
+            9.111102743998345,
+            9.102374217000033,
+            9.112963917999878,
+            9.102166415003012,
+            9.102606337997713,
+            9.106856550002703,
+            9.09919914099737,
+            9.110134103000746,
+            9.10173753699928,
+            9.10415617000399,
+            9.104306631001236,
+            9.10615186099676,
+            9.105214277999039,
+            9.103951115997916,
+            9.103434788001323,
+            9.113032180001028,
+            9.105254505993798,
+            9.103904434996366,
+            9.109397371998057,
+            9.109524574007082,
+            9.108372625996708,
+            9.104527662006149,
+            9.103098778003186,
+            9.11004692500137,
+            9.10810797799786,
+            9.11031803500373,
+            9.113464844005648,
+            9.111441881999781,
+            9.11432140100078
+        ]
+    ],
+    "ranks": 34,
+    "scaling": "strong",
+    "slurm_job_id": "22028330",
+    "steps": 36
+}

@@ -1,0 +1,133 @@
+{
+    "best_seconds": 252.25624471999618,
+    "best_seconds_per_step": 7.007117908888783,
+    "config": {
+        "data_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/scaling/data",
+        "dtype": "float32",
+        "gpu_sample_interval_ms": 100,
+        "halo": 1,
+        "n_iters": 3,
+        "nt": 36,
+        "repeats": 3,
+        "results_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/results",
+        "reuse_data_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/common/data",
+        "strong_ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23,
+            24,
+            25,
+            26,
+            27,
+            28,
+            29,
+            30,
+            31,
+            32,
+            33,
+            34,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+        ],
+        "strong_shape": [
+            8192,
+            8192
+        ],
+        "timeout_seconds": 1800,
+        "warmup": 1,
+        "weak_local_shape": [
+            1024,
+            1024
+        ],
+        "weak_ranks": [
+            1,
+            2,
+            4,
+            8,
+            16,
+            20,
+            25,
+            32,
+            40,
+            50
+        ]
+    },
+    "data_path": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/scaling/data/gaussian2d_8192x8192_3.nc",
+    "device": "cpu",
+    "dtype": "float32",
+    "global_shape": [
+        8192,
+        8192
+    ],
+    "max_rank_seconds_by_repeat": [
+        252.53764042200055,
+        252.25624471999618,
+        253.35164715900464
+    ],
+    "median_seconds_per_step": 7.0149344561666815,
+    "n_iters": 3,
+    "nodes": 1,
+    "python_executable": "/net/afscra/people/plgracadamus/jumbax-venv/bin/python",
+    "rank_results": [
+        {
+            "cuda_aware_mpi": "0",
+            "cuda_visible_devices": null,
+            "device": "cpu:0",
+            "device_kind": "cpu",
+            "host": "ac0738",
+            "rank": 0,
+            "times": [
+                252.53764042200055,
+                252.25624471999618,
+                253.35164715900464
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.2",
+                "jumbax-mpdata-jax": "0.0.2.post1",
+                "mpi4jax": "0.9.1.post3",
+                "mpi4py": "4.1.2"
+            }
+        }
+    ],
+    "rank_seconds_by_repeat": [
+        [
+            252.53764042200055
+        ],
+        [
+            252.25624471999618
+        ],
+        [
+            253.35164715900464
+        ]
+    ],
+    "ranks": 1,
+    "scaling": "strong",
+    "slurm_job_id": "22028259",
+    "steps": 36
+}
