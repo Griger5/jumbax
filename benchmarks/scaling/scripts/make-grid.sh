@@ -2,19 +2,20 @@
 
 set -e
 
-if (( $# )); then
-    echo "Usage: $0" >&2
+device=${1:-gpu}
+if (( $# > 1 )) || [[ "$device" != cpu && "$device" != gpu ]]; then
+    echo "Usage: $0 [cpu|gpu]" >&2
     exit 2
 fi
 
-make_grid() {
-    local nx=$1 ny=$2
-    local output_dir=benchmarks/scaling/data
+if [[ "$device" == gpu ]]; then
+    : "${SCRATCH:?Set SCRATCH before running make-grid.sh}"
+fi
 
-    test -f "$output_dir/gaussian2d_${nx}x${ny}_3.nc" || python benchmarks/common/create_data.py --nx "$nx" --ny "$ny" --steps 36 --n-iters 3 --output-dir "$output_dir"
-}
+grids=$(python -m benchmarks.scaling.config grids benchmarks/scaling/config.ares.json "$device")
 
-make_grid 16384 16384
-for ranks in 1 2 4 8 16 20 25 32 40 50; do
-    make_grid "$((2048 * ranks))" 2048
-done
+while IFS=$'\t' read -r nx ny steps halo n_iters output; do
+    [[ -n "$output" ]] || continue
+    python benchmarks/common/create_data.py --nx "$nx" --ny "$ny" --steps "$steps" \
+        --halo "$halo" --n-iters "$n_iters" --output "$output"
+done <<< "$grids"

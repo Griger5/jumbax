@@ -1,12 +1,7 @@
 import argparse
 from pathlib import Path
 
-from benchmarks.scaling.main import BASE_DIR, load_config, save_results
-
-def execution_environment(result: dict) -> tuple:
-    rank = result["rank_results"][0]
-    runtime = result.get("python_executable", result.get("jumbax_module"))
-    return (bool(result["slurm_job_id"]), runtime, rank["device_kind"], rank["cuda_aware_mpi"], rank["versions"])
+from benchmarks.scaling.main import BASE_DIR, load_config, result_series, save_results
 
 def merge_results(paths: list) -> dict:
     merged = {}
@@ -14,14 +9,9 @@ def merge_results(paths: list) -> dict:
     for path in paths:
         result = load_config(path)
         config = result.pop("config")
-        modes = merged.setdefault(result["device"], {})
+        modes = merged.setdefault(result_series(result), {})
         series = modes.setdefault(result["scaling"], {"config": config, "results": []})
-        results = series["results"]
-
-        if config != series["config"] or (results and execution_environment(results[0]) != execution_environment(result)):
-            raise ValueError(f"{path} uses a different config or environment. Select files from one sweep per device and scaling mode.")
-
-        results.append(result)
+        series["results"].append(result)
 
     for modes in merged.values():
         for mode, series in modes.items():
@@ -44,6 +34,7 @@ def merge_results(paths: list) -> dict:
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--results-dir", type=Path, default=BASE_DIR.parent / "results")
+    parser.add_argument("--output", type=Path, help="Output JSON path (defaults to scaling.json in --results-dir)")
     parser.add_argument("files", type=Path, nargs="*")
     args = parser.parse_args()
 
@@ -52,7 +43,7 @@ if __name__ == "__main__":
         parser.error(f"no scaling job results in {args.results_dir / 'scaling'}")
 
     results = merge_results(paths)
-    output_path = args.results_dir / "scaling.json"
+    output_path = args.output or args.results_dir / "scaling.json"
     output_path.parent.mkdir(parents=True, exist_ok=True)
     save_results(results, output_path)
     print(f"Saved {output_path}")

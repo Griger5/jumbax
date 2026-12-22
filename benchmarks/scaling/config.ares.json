@@ -1,75 +1,110 @@
 {
-    "strong_ranks": [
-        1,
-        2,
-        3,
-        4,
-        5,
-        6,
-        7,
-        8,
-        9,
-        10,
-        11,
-        12,
-        13,
-        14,
-        15,
-        16,
-        17,
-        18,
-        19,
-        20,
-        21,
-        22,
-        23,
-        24,
-        25,
-        26,
-        27,
-        28,
-        29,
-        30,
-        31,
-        32,
-        33,
-        34,
-        35,
-        36,
-        37,
-        38,
-        39,
-        40
-    ],
-    "weak_ranks": [
-        1,
-        2,
-        4,
-        8,
-        16,
-        20,
-        25,
-        32,
-        40,
-        50
-    ],
-    "strong_shape": [
-        16384,
-        16384
-    ],
-    "weak_local_shape": [
-        2048,
-        2048
-    ],
     "nt": 36,
     "n_iters": 3,
     "halo": 1,
     "dtype": "float32",
     "warmup": 1,
     "repeats": 3,
-    "gpu_sample_interval_ms": 100,
-    "data_dir": "data",
-    "reuse_data_dir": "../common/data",
+    "gpu_sample_interval_ms": 1000,
     "results_dir": "../results",
-    "timeout_seconds": 1800
+    "timeout_seconds": 1800,
+    "devices": {
+        "cpu": {
+            "strong_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10,
+                11,
+                12,
+                13,
+                14,
+                15,
+                16,
+                17,
+                18,
+                19,
+                20,
+                21,
+                22,
+                23,
+                24,
+                25,
+                26,
+                27,
+                28,
+                29,
+                30,
+                31,
+                32,
+                33,
+                34,
+                35,
+                36,
+                37,
+                38,
+                39,
+                40
+            ],
+            "weak_ranks": [
+                1,
+                2,
+                4,
+                8,
+                16,
+                20,
+                25,
+                32,
+                40,
+                50
+            ],
+            "strong_shape": [
+                8192,
+                8192
+            ],
+            "weak_local_shape": [
+                1024,
+                1024
+            ],
+            "data_dir": "data",
+            "reuse_data_dir": "../common/data"
+        },
+        "gpu": {
+            "gpus_per_node": 8,
+            "strong_ranks": [
+                1,
+                2,
+                3,
+                4,
+                5,
+                6,
+                7,
+                8,
+                9,
+                10
+            ],
+            "weak_ranks": [
+                1,
+                2,
+                4,
+                8
+            ],
+            "strong_shape": [
+                16384,
+                16384
+            ],
+            "weak_local_shape": [
+                2048,
+                2048
+            ],
+            "data_dir": "$SCRATCH/jumbax-scaling-large-grids",
+            "reuse_data_dir": "$SCRATCH/jumbax-scaling-large-grids"
+        }
+    }
 }

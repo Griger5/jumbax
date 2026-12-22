@@ -12,7 +12,7 @@ BASE_DIR = Path(__file__).resolve().parent
 PROJECT_ROOT = BASE_DIR.parents[1]
 
 def resolve_path(path_str: str, base_dir: Path = BASE_DIR) -> Path:
-    path = Path(path_str).expanduser()
+    path = Path(os.path.expandvars(path_str)).expanduser()
     if path.is_absolute():
         return path
     return (base_dir / path).resolve()
@@ -21,12 +21,19 @@ def load_config(path: Path) -> dict:
     with open(path, encoding="utf-8") as f:
         return json.load(f)
 
-def load_run_config(path: Path) -> dict:
+def load_run_config(path: Path, device: str = "cpu") -> dict:
     path = path.resolve()
     config = load_config(path)
+    config.update(config.pop("devices", {}).get(device, {}))
+    config["results_dir"] = os.environ.get("JUMBAX_RESULTS_DIR", config["results_dir"])
     for key in ("data_dir", "reuse_data_dir", "results_dir"):
         config[key] = str(resolve_path(config[key], path.parent))
     return config
+
+def result_series(result: dict) -> str:
+    if result["device"] == "gpu" and result["rank_results"][0].get("cuda_aware_mpi") == "1":
+        return "gpu_cuda_aware"
+    return result["device"]
 
 def select_ranks(config: dict, mode: str, ranks: list) -> list:
     configured = config[f"{mode}_ranks"]
@@ -35,6 +42,21 @@ def select_ranks(config: dict, mode: str, ranks: list) -> list:
     if ranks and not set(ranks).issubset(configured):
         raise ValueError(f"requested ranks must be in {mode}_ranks")
     return sorted(set(ranks)) if ranks else configured
+
+def grid_shape(config: dict, mode: str, ranks: int) -> tuple:
+    if mode == "strong":
+        return tuple(config["strong_shape"])
+
+    nx, ny = config["weak_local_shape"]
+    return nx * ranks, ny
+
+def grid_path(config: dict, nx: int, ny: int) -> Path:
+    iters = config["n_iters"]
+    reused = Path(config["reuse_data_dir"]) / f"gaussian2d_{nx}_{iters}.nc"
+    if nx == ny and reused.is_file():
+        return reused
+
+    return Path(config["data_dir"]) / f"gaussian2d_{nx}x{ny}_{iters}.nc"
 
 def save_results(results: dict, output_path: Path):
     with tempfile.TemporaryDirectory(dir=output_path.parent) as tmp:
@@ -101,7 +123,10 @@ def run_worker(command: list, log_path: Path, timeout: int):
             raise
 
     if code:
-        raise RuntimeError(f"MPI worker failed:\n{log_path.read_text()[-4000:]}")
+        output = log_path.read_text(encoding="utf-8", errors="replace").strip()
+        if not output:
+            output = "No output was captured from the MPI launcher or workers."
+        raise RuntimeError(f"MPI worker failed (launcher exit code {code}):\n{output}")
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
@@ -109,13 +134,14 @@ if __name__ == "__main__":
     parser.add_argument("--device", choices=("cpu", "gpu"), default="cpu")
     parser.add_argument("--scaling", choices=("strong", "weak", "all"), default="all")
     parser.add_argument("--ranks", type=int, nargs="+")
+    parser.add_argument("--launcher", choices=("mpiexec", "srun"), default="mpiexec")
     parser.add_argument("--launcher-arg", action="append", default=[])
     args = parser.parse_args()
 
     if any(int(os.environ.get(key, "1")) > 1 for key in ("OMPI_COMM_WORLD_SIZE", "PMI_SIZE", "PMIX_SIZE")):
         parser.error("Run this driver once with python; it launches MPI itself")
 
-    config = load_run_config(args.config)
+    config = load_run_config(args.config, args.device)
     modes = ["strong", "weak"] if args.scaling == "all" else [args.scaling]
     ranks_by_mode = {mode: select_ranks(config, mode, args.ranks) for mode in modes}
 
@@ -140,20 +166,11 @@ if __name__ == "__main__":
 
     for mode, ranks in ranks_by_mode.items():
         for count in ranks:
-            nx, ny = config["strong_shape"] if mode == "strong" else config["weak_local_shape"]
-            if mode == "weak":
-                nx *= count
-
+            nx, ny = grid_shape(config, mode, count)
             if nx // count < config["halo"]:
                 raise ValueError("too many ranks for this grid and halo")
 
-            iters = config["n_iters"]
-            path = Path(config["data_dir"]) / f"gaussian2d_{nx}x{ny}_{iters}.nc"
-            reused = Path(config["reuse_data_dir"]) / f"gaussian2d_{nx}_{iters}.nc"
-
-            if nx == ny and reused.is_file():
-                path = reused
-
+            path = grid_path(config, nx, ny)
             if not path.is_file():
                 raise FileNotFoundError(f"{path}; generate it with benchmarks/common/create_data.py")
 
@@ -172,7 +189,7 @@ if __name__ == "__main__":
                 log_path = tmp_path / "worker.log"
                 save_results(case, spec_path)
 
-                command = ["mpiexec", "-n", str(count), *args.launcher_arg, sys.executable, "-m", "benchmarks.scaling.worker", "--spec", str(spec_path), "--output", str(output_path)]
+                command = [args.launcher, "-n", str(count), *args.launcher_arg, sys.executable, "-m", "benchmarks.scaling.worker", "--spec", str(spec_path), "--output", str(output_path)]
                 print(f"Running {mode}_p{count}: {nx} x {ny}", flush=True)
                 run_worker(command, log_path, config["timeout_seconds"])
 
@@ -182,6 +199,6 @@ if __name__ == "__main__":
             result["slurm_job_id"] = job_id
             result["python_executable"] = sys.executable
             suffix = f"_{job_id}" if job_id else ""
-            result_path = results_dir / f"scaling_{args.device}_{mode}_p{count}{suffix}.json"
+            result_path = results_dir / f"scaling_{result_series(result)}_{mode}_p{count}{suffix}.json"
             save_results(result, result_path)
             print(f"  {result['best_seconds_per_step']:.6f} s/step. Saved {result_path}", flush=True)
