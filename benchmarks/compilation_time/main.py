@@ -39,7 +39,6 @@ def run_spec(spec, config):
         threads = spec.get("threads")
         if threads is not None:
             env["NUMBA_NUM_THREADS"] = str(threads)
-            env["OMP_NUM_THREADS"] = str(threads)
 
         for key, value in spec.get("env", {}).items():
             env[key] = str(value)
