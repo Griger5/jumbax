@@ -29,6 +29,8 @@ jobs:
           - {name: jumbax-api, path: jumbax/api}
           - {name: jumbax-mpdata-jax, path: jumbax/jax/mpdata}
           - {name: jumbax-mpdata-numba, path: jumbax/numba/mpdata}
+          - {name: jumbax-cosine-jax, path: jumbax/jax/cosine}
+          - {name: jumbax-cosine-numba, path: jumbax/numba/cosine}
     steps:
       - uses: actions/checkout@v7
 
@@ -47,15 +49,17 @@ jobs:
           path: dist/*
 
   native-packages:
-    name: jumbax-mpdata-${{ matrix.backend }} / ${{ matrix.os }}
+    name: jumbax-${{ matrix.algorithm }}-${{ matrix.backend }} / ${{ matrix.os }}
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
         os: [ubuntu-24.04, ubuntu-24.04-arm, macos-15]
         backend: [cpp, fortran]
+        algorithm: [mpdata, cosine]
     env:
       BACKEND: ${{ matrix.backend }}
+      ALGORITHM: ${{ matrix.algorithm }}
     steps:
       - uses: actions/checkout@v7
 
@@ -67,7 +71,7 @@ jobs:
 
       - name: Build source distribution
         if: matrix.os == 'ubuntu-24.04'
-        run: python -m build "jumbax/$BACKEND/mpdata" --sdist --outdir "$PWD/dist"
+        run: python -m build "jumbax/$BACKEND/$ALGORITHM" --sdist --outdir "$PWD/dist"
 
       - name: Build native wheels
         env:
@@ -75,7 +79,7 @@ jobs:
           CIBW_ARCHS: auto64
           CIBW_MANYLINUX_X86_64_IMAGE: manylinux_2_28
           CIBW_MANYLINUX_AARCH64_IMAGE: manylinux_2_28
-          CIBW_BEFORE_ALL: 'bash "{package}/scripts/install-native-dependencies.sh"'
+          CIBW_BEFORE_ALL: 'if [ -f "{package}/scripts/install-native-dependencies.sh" ]; then bash "{package}/scripts/install-native-dependencies.sh"; fi'
           CIBW_ENVIRONMENT_LINUX: >-
             CMAKE_ARGS='-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_DEFAULT_CMP0074=NEW -DCMAKE_POLICY_DEFAULT_CMP0167=OLD'
             CMAKE_PREFIX_PATH=/usr/local
@@ -88,11 +92,11 @@ jobs:
             CMAKE_ARGS='-DCMAKE_POLICY_VERSION_MINIMUM=3.5 -DCMAKE_POLICY_DEFAULT_CMP0074=NEW -DCMAKE_POLICY_DEFAULT_CMP0167=OLD'
             CMAKE_PREFIX_PATH=$(brew --prefix)
             PKG_CONFIG_PATH=$(brew --prefix)/lib/pkgconfig
-        run: python -m cibuildwheel "jumbax/$BACKEND/mpdata" --output-dir dist
+        run: python -m cibuildwheel "jumbax/$BACKEND/$ALGORITHM" --output-dir dist
 
       - uses: actions/upload-artifact@v7
         with:
-          name: dist-jumbax-mpdata-${{ matrix.backend }}-${{ matrix.os }}
+          name: dist-jumbax-${{ matrix.algorithm }}-${{ matrix.backend }}-${{ matrix.os }}
           path: dist/*
 
   publish:
@@ -111,6 +115,10 @@ jobs:
           - {name: jumbax-mpdata-numba, environment: pypi-jumbax-mpdata-numba, artifacts: dist-jumbax-mpdata-numba}
           - {name: jumbax-mpdata-cpp, environment: pypi-jumbax-mpdata-cpp, artifacts: 'dist-jumbax-mpdata-cpp-*'}
           - {name: jumbax-mpdata-fortran, environment: pypi-jumbax-mpdata-fortran, artifacts: 'dist-jumbax-mpdata-fortran-*'}
+          - {name: jumbax-cosine-jax, environment: pypi-jumbax-cosine-jax, artifacts: dist-jumbax-cosine-jax}
+          - {name: jumbax-cosine-numba, environment: pypi-jumbax-cosine-numba, artifacts: dist-jumbax-cosine-numba}
+          - {name: jumbax-cosine-cpp, environment: pypi-jumbax-cosine-cpp, artifacts: 'dist-jumbax-cosine-cpp-*'}
+          - {name: jumbax-cosine-fortran, environment: pypi-jumbax-cosine-fortran, artifacts: 'dist-jumbax-cosine-fortran-*'}
     environment: ${{ matrix.package.environment }}
     permissions:
       id-token: write

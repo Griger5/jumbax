@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools >= 77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "jumbax-cosine-numba"
+version = "0.0.1"
+license = "MIT"
+description = "Numba cosine backend"
+requires-python = ">=3.9"
+dependencies = [
+    "numpy",
+    "numba",
+    "jumbax-core>=0.0.4"
+]
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["numba_cosine*"]
+
+[project.entry-points."jumbax.backends.cosine"]
+numba = "numba_cosine.backend"

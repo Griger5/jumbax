@@ -2,7 +2,7 @@ from dataclasses import dataclass
 from enum import Enum
 from typing import Optional
 
-from jumbax.core.common import dtypes
+from jumbax.core.common.config import Config
 
 class BoundaryCondition(Enum):
     PERIODIC = 1
@@ -13,11 +13,10 @@ class BatchedFields(Enum):
     ALL = 3
 
 @dataclass
-class MPDATAConfig:
+class MPDATAConfig(Config):
     n_dims: int
     n_iters: int
     epsilon: float
-    dtype: dtypes.Dtype
     halo: int
     boundary_conditions: list[BoundaryCondition]
 

@@ -147,20 +147,6 @@ _solve_padded = jax.jit(
     donate_argnums=(0,),
 )
 
-@partial(
-    jax.jit,
-    static_argnames=("halo", "n_iters", "batched_C"),
-    donate_argnums=(0,),
-)
-def _solve_batch_padded(psi0_batch, C, nt, halo=1, n_iters=1, batched_C=False):
-    C_in_axis = 0 if batched_C else None
-
-    return jax.vmap(
-        _solve_impl,
-        in_axes=(0, C_in_axis, None, None, None),
-        out_axes=0,
-    )(psi0_batch, C, nt, halo, n_iters)
-
 def _pad_field(field, halo):
     if isinstance(field, (tuple, list)):
         return type(field)(_pad_field(f, halo) for f in field)

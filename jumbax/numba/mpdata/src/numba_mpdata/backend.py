@@ -3,7 +3,8 @@ from collections.abc import Sequence
 import numpy as np
 from array_api.latest import Array
 
-from jumbax.core.common import Dtype
+from jumbax.core.common import Dtype, array_api_cast
+from jumbax.core.common.dtypes import FLOATS
 from jumbax.core.mpdata import MPDATABackend, MPDATAConfig, BoundaryCondition
 from jumbax.core.mpdata.available_backends import add_mpdata_backend
 
@@ -13,6 +14,7 @@ from PyMPDATA.boundary_conditions import Periodic
 @add_mpdata_backend("numba")
 class NumbaMPDATABackend(MPDATABackend):
     name = "numba_mpdata"
+    supported_dtypes = FLOATS
     supports_mpi = False
     supports_n_threads = True
     supports_batched = False
@@ -34,15 +36,16 @@ class NumbaMPDATABackend(MPDATABackend):
         self.stepper = Stepper(options=pympdata_options, n_dims=self.options.n_dims, n_threads=self.options.n_threads)
 
     def solve(self, scalar_field: Array, vector_field: Sequence[Array], steps: int) -> Array:
-        if not self.solver:
-            self.advectee = ScalarField(data=scalar_field, halo=self.options.halo, boundary_conditions=self.resolve_boundary_conditions())
-            self.advector = VectorField(data=vector_field, halo=self.options.halo, boundary_conditions=self.resolve_boundary_conditions())
+        with array_api_cast((scalar_field, vector_field), np) as ((scalar_field, vector_field), restore):
+            if not self.solver:
+                self.advectee = ScalarField(data=scalar_field, halo=self.options.halo, boundary_conditions=self.resolve_boundary_conditions())
+                self.advector = VectorField(data=vector_field, halo=self.options.halo, boundary_conditions=self.resolve_boundary_conditions())
 
-            self.solver = Solver(stepper=self.stepper, advectee=self.advectee, advector=self.advector)
+                self.solver = Solver(stepper=self.stepper, advectee=self.advectee, advector=self.advector)
 
-        self.solver.advance(n_steps=steps)
+            self.solver.advance(n_steps=steps)
 
-        return self.solver.advectee.get()
+            return restore(self.solver.advectee.get())
 
     def teardown(self):
         self.stepper = None

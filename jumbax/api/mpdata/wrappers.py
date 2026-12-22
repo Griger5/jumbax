@@ -9,9 +9,11 @@ from jumbax.core.mpdata.config import BoundaryCondition, BatchedFields
 from jumbax.core.common.dtypes import Dtype
 
 @contextmanager
-def setup_mpdata(backend: str, *, n_dims: int, n_iters: int, epsilon: float, dtype: Dtype, halo: int, boundary_conditions: list[BoundaryCondition], mpi: bool = False, n_threads: Optional[int] =  None, batched: BatchedFields = BatchedFields.NONE):
-    with MPDATAContext(backend, config=MPDATAConfig(n_dims, n_iters, epsilon, dtype, halo, boundary_conditions, mpi, n_threads, batched)):
+def setup_mpdata(backend: str, *, dtype: Dtype, n_dims: int, n_iters: int, epsilon: float, halo: int, boundary_conditions: list[BoundaryCondition], mpi: bool = False, n_threads: Optional[int] =  None, batched: BatchedFields = BatchedFields.NONE):
+    with MPDATAContext(backend, config=MPDATAConfig(dtype, n_dims, n_iters, epsilon, halo, boundary_conditions, mpi, n_threads, batched)):
         yield
 
 def solve_mpdata(scalar_field: Array, vector_field: Array, steps: int) -> Array:
-    return _MPDATA_CURRENT_BACKEND.get().solve(scalar_field, vector_field, steps)
+    backend = _MPDATA_CURRENT_BACKEND.get()
+    backend.require_array_dtype(scalar_field, *vector_field)
+    return backend.solve(scalar_field, vector_field, steps)

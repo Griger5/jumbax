@@ -1,0 +1,23 @@
+{
+    "data_dir": "../common/data",
+    "field_size": 128,
+    "case_id": 1,
+    "nt": 10,
+    "n_iters": 3,
+    "repeats": 1,
+    "warmup": 1,
+    "kernels": [
+        "mpdata",
+        "cosine"
+    ],
+    "precisions": [
+        "float32",
+        "float64",
+        "float16",
+        "bfloat16"
+    ],
+    "platforms": [
+        "cpu"
+    ],
+    "output": "../results/floating_point_precision.json"
+}
