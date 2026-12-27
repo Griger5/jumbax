@@ -1,0 +1,5 @@
+repos:
+  - repo: https://github.com/srstevenson/nb-clean
+    rev: v6.0.0
+    hooks:
+      - id: nb-clean

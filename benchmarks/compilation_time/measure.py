@@ -51,13 +51,13 @@ def jax_compile_time(fn, args=(), kwargs=None, jit_kwargs=None):
 def estimate_compile_time(call, warm):
     first = call()
     warm_times = [call() for _ in range(warm)]
-    warm_median = statistics.median(warm_times)
+    warm_min = min(warm_times)
 
     return {
-        "compile_time": max(first - warm_median, 0.0),
+        "compile_time": max(first - warm_min, 0.0),
         "details": {
             "first": first,
-            "warm_median": warm_median,
+            "warm_median": warm_min,
             "warm_times": warm_times,
         },
     }

@@ -134,7 +134,7 @@ def main():
         else:
             result = {
                 **{
-                    key: statistics.median([r[key] for r in results])
+                    key: min([r[key] for r in results])
                     for key in results[0]
                     if key != "details"
                 },

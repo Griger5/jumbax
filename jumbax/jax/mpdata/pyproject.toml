@@ -4,14 +4,14 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax-mpdata-jax"
-version = "0.0.3"
+version = "0.0.4"
 license = "MIT"
 description = "JAX MPDATA backend"
 requires-python = ">=3.9"
 dependencies = [
     "jax>=0.10.1",
     "jaxlib>=0.10.1",
-    "jumbax-core>=0.0.3"
+    "jumbax-core>=0.0.4"
 ]
 
 [tool.setuptools]

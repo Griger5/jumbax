@@ -1,0 +1,21 @@
+name: pre-commit
+
+defaults:
+  run:
+    shell: bash
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  pre-commit:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+      - run: |
+          pip install pre-commit
+          pre-commit run --all-files --show-diff-on-failure
