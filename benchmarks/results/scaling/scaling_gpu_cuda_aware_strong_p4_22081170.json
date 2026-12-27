@@ -1,0 +1,1322 @@
+{
+    "best_seconds": 6.590908991987817,
+    "best_seconds_per_step": 0.18308080533299492,
+    "config": {
+        "data_dir": "/net/afscra/people/plgracadamus/jumbax-scaling-large-grids",
+        "dtype": "float32",
+        "gpu_sample_interval_ms": 1000,
+        "gpus_per_node": 8,
+        "halo": 1,
+        "n_iters": 3,
+        "nt": 36,
+        "repeats": 3,
+        "results_dir": "/net/people/plgrid/plgracadamus/thesis-work/jumbax/benchmarks/results",
+        "reuse_data_dir": "/net/afscra/people/plgracadamus/jumbax-scaling-large-grids",
+        "strong_ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+        ],
+        "strong_shape": [
+            16384,
+            16384
+        ],
+        "timeout_seconds": 1800,
+        "warmup": 1,
+        "weak_local_shape": [
+            2048,
+            2048
+        ],
+        "weak_ranks": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8
+        ]
+    },
+    "data_path": "/net/afscra/people/plgracadamus/jumbax-scaling-large-grids/gaussian2d_16384x16384_3.nc",
+    "device": "gpu",
+    "dtype": "float32",
+    "global_shape": [
+        16384,
+        16384
+    ],
+    "max_rank_seconds_by_repeat": [
+        6.614034461963456,
+        6.590908991987817,
+        6.666590536013246
+    ],
+    "median_seconds_per_step": 0.1837231794989849,
+    "n_iters": 3,
+    "nodes": 1,
+    "python_executable": "/net/afscra/people/plgracadamus/jumbax-venv/bin/python",
+    "rank_results": [
+        {
+            "cuda_aware_mpi": "1",
+            "cuda_visible_devices": "0,1,2,3",
+            "device": "cuda:0",
+            "device_kind": "Tesla V100-SXM2-32GB",
+            "gpu_telemetry": {
+                "sample_interval_ms": 1000,
+                "samples": [
+                    {
+                        "gpu_utilization_pct": 1.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 60.22,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995018.829
+                    },
+                    {
+                        "gpu_utilization_pct": 32.0,
+                        "memory_activity_pct": 2.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 73.91,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995019.834
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 72.88,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995020.836
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 73.37,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995021.837
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 60.22,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995022.838
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 75.32,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995023.84
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 101.56,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995024.842
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 63.2,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995025.844
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 84.55,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995026.847
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 83.57,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995027.849
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 97.72,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995028.852
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 88.51,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995029.856
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 64.13,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995030.858
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 103.44,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995031.861
+                    },
+                    {
+                        "gpu_utilization_pct": 23.0,
+                        "memory_activity_pct": 21.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 65.07,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995032.864
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 98.21,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995033.866
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 67.07,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995034.868
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 1.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.65,
+                        "temperature_c": 43.0,
+                        "timestamp_unix_s": 1797995035.87
+                    },
+                    {
+                        "gpu_utilization_pct": 24.0,
+                        "memory_activity_pct": 22.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 120.99,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995036.872
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 92.84,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995037.874
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 68.04,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995038.876
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 97.17,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995039.878
+                    },
+                    {
+                        "gpu_utilization_pct": 28.0,
+                        "memory_activity_pct": 23.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 69.95,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995040.88
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.2,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995041.882
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 68.53,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995042.942
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 64.67,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995043.947
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 106.02,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995044.95
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 73.91,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995045.956
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 68.49,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995046.961
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 65.56,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995047.967
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 1.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 60.75,
+                        "temperature_c": 44.0,
+                        "timestamp_unix_s": 1797995048.968
+                    }
+                ],
+                "timed_end_unix_s": 1797995049.1984603,
+                "timed_start_unix_s": 1797995029.4654727,
+                "uuid": "GPU-5a4045ee-8f19-688e-d85c-299446a8cad4"
+            },
+            "host": "ag0008",
+            "rank": 0,
+            "times": [
+                6.477963164972607,
+                6.589405514008831,
+                6.6655357999843545
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.3",
+                "jumbax-mpdata-jax": "0.0.3",
+                "mpi4jax": "1.0.0",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "1",
+            "cuda_visible_devices": "0,1,2,3",
+            "device": "cuda:1",
+            "device_kind": "Tesla V100-SXM2-32GB",
+            "gpu_telemetry": {
+                "sample_interval_ms": 1000,
+                "samples": [
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 56.77,
+                        "temperature_c": 39.0,
+                        "timestamp_unix_s": 1797995018.857
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 66.93,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995019.858
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 67.42,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995020.86
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 67.47,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995021.861
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 55.79,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995022.863
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 57.74,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995023.864
+                    },
+                    {
+                        "gpu_utilization_pct": 27.0,
+                        "memory_activity_pct": 23.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 76.59,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995024.869
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 89.68,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995025.872
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 69.33,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995026.875
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 58.19,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995027.88
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 76.69,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995028.882
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 58.19,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995029.887
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 78.1,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995030.892
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 72.88,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995031.894
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 85.9,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995032.898
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 67.38,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995033.899
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 82.43,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995034.902
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 56.73,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995035.904
+                    },
+                    {
+                        "gpu_utilization_pct": 23.0,
+                        "memory_activity_pct": 21.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 78.1,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995036.905
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 63.07,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995037.908
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 75.66,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995038.911
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 63.56,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995039.914
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 79.13,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995040.924
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 56.73,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995041.926
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 63.52,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995042.944
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 60.19,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995043.946
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 77.18,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995044.95
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 72.74,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995045.954
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 67.42,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995046.956
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 59.66,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995047.959
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 55.79,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995048.961
+                    }
+                ],
+                "timed_end_unix_s": 1797995049.1982715,
+                "timed_start_unix_s": 1797995029.466151,
+                "uuid": "GPU-00c32eb3-b407-665e-0f24-8906d45ec5aa"
+            },
+            "host": "ag0008",
+            "rank": 1,
+            "times": [
+                6.4766504429862835,
+                6.5900378989754245,
+                6.665375490032602
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.3",
+                "jumbax-mpdata-jax": "0.0.3",
+                "mpi4jax": "1.0.0",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "1",
+            "cuda_visible_devices": "0,1,2,3",
+            "device": "cuda:2",
+            "device_kind": "Tesla V100-SXM2-32GB",
+            "gpu_telemetry": {
+                "sample_interval_ms": 1000,
+                "samples": [
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 1246.0,
+                        "power_w": 56.84,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995018.8
+                    },
+                    {
+                        "gpu_utilization_pct": 40.0,
+                        "memory_activity_pct": 1.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 57.33,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995019.803
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 56.84,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995020.804
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 57.33,
+                        "temperature_c": 40.0,
+                        "timestamp_unix_s": 1797995021.806
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 56.8,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995022.807
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 81.72,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995023.809
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 64.22,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995024.812
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 83.62,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995025.814
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 60.26,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995026.816
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 98.7,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995027.819
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 62.71,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995028.826
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 95.71,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995029.828
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 85.09,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995030.83
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 66.66,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995031.834
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 90.95,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995032.837
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 108.39,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995033.84
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 70.49,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995034.842
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 57.37,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995035.844
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.73,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995036.846
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 94.31,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995037.849
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 65.6,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995038.851
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 62.22,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995039.854
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 68.58,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995040.856
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 85.58,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995041.858
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 74.39,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995042.859
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 68.09,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995043.861
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.69,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995044.863
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 75.81,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995045.868
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 64.13,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995046.869
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 64.13,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995047.872
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 1.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 57.33,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995048.875
+                    }
+                ],
+                "timed_end_unix_s": 1797995049.308931,
+                "timed_start_unix_s": 1797995029.4375846,
+                "uuid": "GPU-e852b440-4796-4aa9-e903-4f19b4fecaff"
+            },
+            "host": "ag0008",
+            "rank": 2,
+            "times": [
+                6.614034461963456,
+                6.590908991987817,
+                6.666377643996384
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.3",
+                "jumbax-mpdata-jax": "0.0.3",
+                "mpi4jax": "1.0.0",
+                "mpi4py": "4.1.2"
+            }
+        },
+        {
+            "cuda_aware_mpi": "1",
+            "cuda_visible_devices": "0,1,2,3",
+            "device": "cuda:3",
+            "device_kind": "Tesla V100-SXM2-32GB",
+            "gpu_telemetry": {
+                "sample_interval_ms": 1000,
+                "samples": [
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 1246.0,
+                        "power_w": 58.6,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995018.801
+                    },
+                    {
+                        "gpu_utilization_pct": 69.0,
+                        "memory_activity_pct": 3.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 69.72,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995019.805
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25618.0,
+                        "power_w": 70.26,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995020.806
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 70.21,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995021.808
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25626.0,
+                        "power_w": 58.57,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995022.809
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 80.48,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995023.81
+                    },
+                    {
+                        "gpu_utilization_pct": 23.0,
+                        "memory_activity_pct": 22.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 62.06,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995024.819
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 71.23,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995025.825
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 108.86,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995026.83
+                    },
+                    {
+                        "gpu_utilization_pct": 20.0,
+                        "memory_activity_pct": 19.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 86.7,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995027.831
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 62.02,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995028.834
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 82.75,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995029.836
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 73.62,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995030.84
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 63.48,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995031.842
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 80.92,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995032.845
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 22.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 86.7,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995033.847
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 87.73,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995034.849
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 58.64,
+                        "temperature_c": 41.0,
+                        "timestamp_unix_s": 1797995035.852
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.49,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995036.853
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 75.51,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995037.858
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 62.46,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995038.861
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.04,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995039.863
+                    },
+                    {
+                        "gpu_utilization_pct": 27.0,
+                        "memory_activity_pct": 24.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 89.56,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995040.865
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 123.75,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995041.868
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 73.62,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995042.87
+                    },
+                    {
+                        "gpu_utilization_pct": 22.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 62.54,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995043.873
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 60.55,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995044.875
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 78.48,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995045.878
+                    },
+                    {
+                        "gpu_utilization_pct": 21.0,
+                        "memory_activity_pct": 20.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 61.49,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995046.881
+                    },
+                    {
+                        "gpu_utilization_pct": 19.0,
+                        "memory_activity_pct": 18.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 111.7,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995047.883
+                    },
+                    {
+                        "gpu_utilization_pct": 0.0,
+                        "memory_activity_pct": 0.0,
+                        "memory_total_mib": 32768.0,
+                        "memory_used_mib": 25630.0,
+                        "power_w": 58.6,
+                        "temperature_c": 42.0,
+                        "timestamp_unix_s": 1797995048.885
+                    }
+                ],
+                "timed_end_unix_s": 1797995049.309067,
+                "timed_start_unix_s": 1797995029.4642391,
+                "uuid": "GPU-f12f656d-b70a-06e9-d02a-c9be2a85d8f6"
+            },
+            "host": "ag0008",
+            "rank": 3,
+            "times": [
+                6.588211108988617,
+                6.589977361960337,
+                6.666590536013246
+            ],
+            "versions": {
+                "jax": "0.11.2",
+                "jaxlib": "0.11.2",
+                "jumbax-api": "0.0.3",
+                "jumbax-mpdata-jax": "0.0.3",
+                "mpi4jax": "1.0.0",
+                "mpi4py": "4.1.2"
+            }
+        }
+    ],
+    "rank_seconds_by_repeat": [
+        [
+            6.477963164972607,
+            6.4766504429862835,
+            6.614034461963456,
+            6.588211108988617
+        ],
+        [
+            6.589405514008831,
+            6.5900378989754245,
+            6.590908991987817,
+            6.589977361960337
+        ],
+        [
+            6.6655357999843545,
+            6.665375490032602,
+            6.666377643996384,
+            6.666590536013246
+        ]
+    ],
+    "ranks": 4,
+    "scaling": "strong",
+    "slurm_job_id": "22081170",
+    "steps": 36
+}
