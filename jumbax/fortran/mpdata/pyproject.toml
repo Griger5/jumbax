@@ -23,7 +23,7 @@ dev = [
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
 version_scheme = "post-release"
-root = "../../.."
+root = "../.."
 
 [project.entry-points."jumbax.backends.mpdata"]
 fortran = "fortran_mpdata.backend"
