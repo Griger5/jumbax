@@ -33,7 +33,7 @@ if __name__ == "__main__":
     telemetry.update(slurm_job_id=job_id, host=socket.gethostname(), requested_seconds=args.seconds)
     telemetry["mean_power_w"] = fmean(power_w) if power_w else None
 
-    output = Path(config["results_dir"]) / f"idle_gpu_{job_id}.json"
+    output = Path(config["results_dir"]) / f"scaling/idle_gpu_{job_id}.json"
     output.parent.mkdir(parents=True, exist_ok=True)
     save_results(telemetry, output)
     print(f"Saved {output}", flush=True)
