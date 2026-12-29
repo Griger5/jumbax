@@ -5,9 +5,14 @@ from benchmarks.scaling.main import BASE_DIR, load_config, result_series, save_r
 
 def merge_results(paths: list) -> dict:
     merged = {}
+    idle_gpu = []
 
     for path in paths:
         result = load_config(path)
+        if Path(path).name.startswith("idle_gpu_"):
+            idle_gpu.append(result)
+            continue
+
         config = result.pop("config")
         modes = merged.setdefault(result_series(result), {})
         series = modes.setdefault(result["scaling"], {"config": config, "results": []})
@@ -29,6 +34,9 @@ def merge_results(paths: list) -> dict:
                 result["speedup"] = speedup
                 result["efficiency"] = speedup / ranks if speedup is not None else None
 
+    if idle_gpu:
+        merged["idle_gpu"] = idle_gpu
+
     return merged
 
 if __name__ == "__main__":
@@ -38,9 +46,10 @@ if __name__ == "__main__":
     parser.add_argument("files", type=Path, nargs="*")
     args = parser.parse_args()
 
-    paths = args.files or sorted((args.results_dir / "scaling").glob("scaling_*.json"))
+    scaling_dir = args.results_dir / "scaling"
+    paths = args.files or sorted([*scaling_dir.glob("scaling_*.json"), *scaling_dir.glob("idle_gpu_*.json")])
     if not paths:
-        parser.error(f"no scaling job results in {args.results_dir / 'scaling'}")
+        parser.error(f"no scaling or idle GPU results in {scaling_dir}")
 
     results = merge_results(paths)
     output_path = args.output or args.results_dir / "scaling.json"
