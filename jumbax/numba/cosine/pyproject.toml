@@ -10,7 +10,7 @@ requires-python = ">=3.9"
 dependencies = [
     "numpy",
     "numba",
-    "jumbax-core>=0.0.4"
+    "jumbax-core"
 ]
 dynamic = ["version"]
 

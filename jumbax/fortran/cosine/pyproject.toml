@@ -8,7 +8,7 @@ license = "MIT"
 description = "Fortran cosine backend"
 requires-python = ">=3.11"
 dependencies = [
-    "jumbax-core>=0.0.4",
+    "jumbax-core",
     "numpy"
 ]
 dynamic = ["version"]

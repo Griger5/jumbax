@@ -6,7 +6,7 @@ build-backend = "setuptools.build_meta"
 name = "jumbax-api"
 license = "MIT"
 dependencies = [
-    "jumbax-core>=0.0.4",
+    "jumbax-core",
     "types-array-api"
 ]
 dynamic = ["version"]
