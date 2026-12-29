@@ -24,6 +24,7 @@ dev = [
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
 version_scheme = "post-release"
+root = "../../.."
 
 [project.entry-points."jumbax.backends.cosine"]
 fortran = "fortran_cosine.backend"

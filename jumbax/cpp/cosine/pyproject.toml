@@ -27,6 +27,7 @@ cpp = "cpp_cosine.backend"
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
 version_scheme = "post-release"
+root = "../../.."
 
 [tool.scikit-build]
 cmake.version = ">=3.18"

@@ -24,6 +24,7 @@ include = ["numba_mpdata*"]
 [tool.setuptools_scm]
 local_scheme = "no-local-version"
 version_scheme = "post-release"
+root = "../../.."
 
 [project.entry-points."jumbax.backends.mpdata"]
 numba = "numba_mpdata.backend"
