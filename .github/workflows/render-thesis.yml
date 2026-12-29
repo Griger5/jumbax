@@ -32,6 +32,9 @@ jobs:
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
 
+      - name: Install jumbax from the checked out repo
+        run: pip install -e ./jumbax/numba/mpdata -e ./jumbax/jax/mpdata -e ./jumbax/core -e ./jumbax/api -e .[mpdata-jax,mpdata-numba]
+      
       - name: Render example notebook to PDF
         working-directory: thesis
         run: |
