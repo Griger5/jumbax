@@ -1,10 +1,9 @@
 [build-system]
-requires = ["setuptools >= 77"]
+requires = ["setuptools >= 77", "setuptools_scm[toml] >= 10.3.4"]
 build-backend = "setuptools.build_meta"
 
 [project]
 name = "jumbax"
-version = "0.0.4"
 license = "MIT"
 description = "J* Unified Multi-Backend Algorithms Experiment: A multi-algorithm, multi-backend scientific computing library"
 readme = "README.md"
@@ -13,6 +12,7 @@ dependencies = [
     "jumbax-core>=0.0.4",
     "jumbax-api>=0.0.4"
 ]
+dynamic = ["version"]
 
 [project.optional-dependencies]
 mpdata-jax = ["jumbax-mpdata-jax>=0.0.4"]
@@ -39,6 +39,10 @@ all = [
 
 [tool.setuptools]
 packages = []
+
+[tool.setuptools_scm]
+local_scheme = "no-local-version"
+version_scheme = "post-release"
 
 [project.urls]
 Source = "https://github.com/Griger5/jumbax"
