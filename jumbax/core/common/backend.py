@@ -1,6 +1,9 @@
 from __future__ import annotations
 
-from typing import ClassVar
+from abc import abstractmethod
+from typing import ClassVar, Any
+
+from array_api.latest import Array
 
 from jumbax.core.common.dtypes import Dtype
 
@@ -33,6 +36,10 @@ class Backend:
     def setup(self, config):
         self.options = config
         self.validate(config)
+
+    @abstractmethod
+    def solve(self, *args: Any, **kwargs: Any) -> Array:
+        ...
 
     def teardown(self):
         pass

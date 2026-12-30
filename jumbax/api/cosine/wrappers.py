@@ -3,6 +3,7 @@ from typing import Optional
 
 from array_api.latest import Array
 
+from jumbax.api.common.call import _call
 from jumbax.api.cosine.context import CosineConfig, CosineContext
 from jumbax.core.cosine.available_backends import _COSINE_CURRENT_BACKEND
 from jumbax.core.common.dtypes import Dtype
@@ -13,6 +14,4 @@ def setup_cosine(backend: str, *, dtype: Dtype, n_iters: int = 1, n_threads: Opt
         yield
 
 def calculate_cosine(array: Array) -> Array:
-    backend = _COSINE_CURRENT_BACKEND.get()
-    backend.require_array_dtype(array)
-    return backend.cosine(array)
+    return _call(_COSINE_CURRENT_BACKEND, array)

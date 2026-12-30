@@ -22,7 +22,7 @@ class NumbaCosineBackend(CosineBackend):
         if options.n_threads is not None:
             numba.set_num_threads(options.n_threads)
 
-    def cosine(self, array: Array) -> Array:
+    def solve(self, array: Array) -> Array:
         with array_api_cast((array,), np) as ((array,), restore):
             flat = np.ascontiguousarray(array).ravel()
             

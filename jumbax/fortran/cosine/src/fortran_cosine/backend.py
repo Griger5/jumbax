@@ -14,7 +14,7 @@ class FortranCosineBackend(CosineBackend):
     supported_dtypes = FLOATS
     supports_n_threads = False
 
-    def cosine(self, array: Array) -> Array:
+    def solve(self, array: Array) -> Array:
         with array_api_cast((array,), np) as ((array,), restore):
             array = np.ascontiguousarray(array)
             out = np.empty_like(array)
