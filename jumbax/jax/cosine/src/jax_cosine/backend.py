@@ -14,7 +14,7 @@ class JaxCosineBackend(CosineBackend):
     supported_dtypes = (*ALL_FLOATS, *COMPLEX)
     supports_n_threads = False
 
-    def cosine(self, array: Array) -> Array:
+    def solve(self, array: Array) -> Array:
         with array_api_cast((array,), jnp) as ((array,), restore):
             result = cosine(array, self.options.n_iters)
             
